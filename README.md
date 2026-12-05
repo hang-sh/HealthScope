@@ -91,28 +91,3 @@ python3 scripts/preprocess/generate_individuals.py
 | [模拟案例](docs/SYNTHETIC_DATA.md) | 生成规则、六个案例与验证情境 |
 | [来源清单](data/source_manifest.json) | 原始来源链接与附件信息 |
 | [地图来源](public/data/geography/map_source.json) | 底图下载地址与校验信息 |
-
-## 组员协作
-
-从最新的 `main` 建立功能分支，按面板或数据处理任务拆分修改，通过 Pull Request 合并。提交前运行 `pnpm build`；涉及数据时再运行 `pnpm data:build`，检查生成文件差异。GitHub Actions 会重复这些检查，并验证生成数据与仓库内容一致。
-
-界面修改后手动检查地区主题和视图切换、案例选择、日期与周刷选、体质视图、来源和重置；窄屏下检查四个视图能否切换。项目当前没有独立的端到端测试套件。
-
-统一使用 pnpm 和 Node.js 24.x。`.editorconfig` 约定 UTF-8、LF、前端两空格缩进和 Python 四空格缩进；`.gitattributes` 统一跨平台文本换行，同时保留原始来源和底图字节以便校验。当前不需要 `.env`，以后新增环境变量时应附 `.env.example`；Vite 的 `VITE_*` 变量会暴露给浏览器，只能存放公开配置。
-
-## 首次上传 GitHub
-
-在 GitHub 创建一个空仓库，然后在项目根目录执行（替换 `<仓库地址>`）：
-
-```sh
-git init -b main
-git add .
-git status
-git commit -m "chore: prepare HealthScope for collaboration"
-git remote add origin <仓库地址>
-git push -u origin main
-```
-
-`.gitignore` 已排除 `node_modules/`、`dist/`、本地环境变量、缓存与日志；源码、锁文件、原始来源与可运行数据应一起提交。若从源码压缩包接手，先解压，再按“快速开始”安装依赖。
-
-项目尚未设置开源许可证，后续可由团队确定；原始公报、论文和底图的来源与使用条件分别见对应来源，项目代码的许可不代替这些材料的使用条件。
