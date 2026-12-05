@@ -1,0 +1,290 @@
+[
+  {
+    "id": "association-1",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "exercise",
+    "outcomeMetricId": "physique_pass_rate",
+    "exposedLabel": "参加体育锻炼",
+    "comparisonLabel": "不锻炼",
+    "estimate": 4.0,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-2",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "exercise",
+    "outcomeMetricId": "physique_good_rate",
+    "exposedLabel": "参加体育锻炼",
+    "comparisonLabel": "不锻炼",
+    "estimate": 5.7,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-3",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 60,
+      "ageMax": 79,
+      "sex": "all"
+    },
+    "behaviorId": "exercise",
+    "outcomeMetricId": "physique_pass_rate",
+    "exposedLabel": "参加体育锻炼",
+    "comparisonLabel": "不锻炼",
+    "estimate": 5.8,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-4",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 60,
+      "ageMax": 79,
+      "sex": "all"
+    },
+    "behaviorId": "exercise",
+    "outcomeMetricId": "physique_good_rate",
+    "exposedLabel": "参加体育锻炼",
+    "comparisonLabel": "不锻炼",
+    "estimate": 8.3,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-5",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "strength_training",
+    "outcomeMetricId": "physique_pass_rate",
+    "exposedLabel": "进行力量练习",
+    "comparisonLabel": "不进行力量练习",
+    "estimate": 1.1,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-6",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "strength_training",
+    "outcomeMetricId": "physique_good_rate",
+    "exposedLabel": "进行力量练习",
+    "comparisonLabel": "不进行力量练习",
+    "estimate": 5.4,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-7",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 60,
+      "ageMax": 79,
+      "sex": "all"
+    },
+    "behaviorId": "strength_training",
+    "outcomeMetricId": "physique_pass_rate",
+    "exposedLabel": "进行力量练习",
+    "comparisonLabel": "不进行力量练习",
+    "estimate": 1.5,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-8",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（三）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 60,
+      "ageMax": 79,
+      "sex": "all"
+    },
+    "behaviorId": "strength_training",
+    "outcomeMetricId": "physique_good_rate",
+    "exposedLabel": "进行力量练习",
+    "comparisonLabel": "不进行力量练习",
+    "estimate": 5.9,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-9",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（四）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "activity_150",
+    "outcomeMetricId": "physique_pass_rate",
+    "exposedLabel": "达到公报活动推荐量",
+    "comparisonLabel": "未达发布的活动推荐量",
+    "estimate": 3.4,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-10",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（四）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "activity_150",
+    "outcomeMetricId": "physique_good_rate",
+    "exposedLabel": "达到公报活动推荐量",
+    "comparisonLabel": "未达发布的活动推荐量",
+    "estimate": 5.8,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-11",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（四）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 60,
+      "ageMax": 79,
+      "sex": "all"
+    },
+    "behaviorId": "activity_150",
+    "outcomeMetricId": "physique_pass_rate",
+    "exposedLabel": "达到公报活动推荐量",
+    "comparisonLabel": "未达发布的活动推荐量",
+    "estimate": 2.5,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-12",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（四）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 60,
+      "ageMax": 79,
+      "sex": "all"
+    },
+    "behaviorId": "activity_150",
+    "outcomeMetricId": "physique_good_rate",
+    "exposedLabel": "达到公报活动推荐量",
+    "comparisonLabel": "未达发布的活动推荐量",
+    "estimate": 3.4,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-13",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（七）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "regular_exercise",
+    "outcomeMetricId": "overweight_obesity_rate",
+    "exposedLabel": "经常参加体育锻炼",
+    "comparisonLabel": "不锻炼",
+    "estimate": -1.7,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-14",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（七）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "regular_exercise",
+    "outcomeMetricId": "body_fat_pct",
+    "exposedLabel": "经常参加体育锻炼",
+    "comparisonLabel": "不锻炼",
+    "estimate": -1.0,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-15",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（七）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 20,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "behaviorId": "strength_training",
+    "outcomeMetricId": "body_fat_pct",
+    "exposedLabel": "进行力量练习",
+    "comparisonLabel": "无力量练习",
+    "estimate": -1.4,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  },
+  {
+    "id": "association-16",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（七）",
+    "observationYear": 2025,
+    "group": {
+      "ageMin": 60,
+      "ageMax": 79,
+      "sex": "all"
+    },
+    "behaviorId": "strength_training",
+    "outcomeMetricId": "body_fat_pct",
+    "exposedLabel": "进行力量练习",
+    "comparisonLabel": "无力量练习",
+    "estimate": -0.5,
+    "unit": "pp",
+    "interpretation": "published_group_association"
+  }
+]

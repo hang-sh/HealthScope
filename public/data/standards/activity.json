@@ -1,0 +1,35 @@
+[
+  {
+    "ruleId": "adult-aerobic-2021",
+    "sourceId": "guideline_2021",
+    "sourceLocator": "（五）18～64岁成年人身体活动指南",
+    "version": "2021",
+    "metricId": "aerobic_equivalent_minutes",
+    "definitionId": "moderate_aerobic_plus_2_vigorous_aerobic",
+    "group": {
+      "ageMin": 18,
+      "ageMax": 64,
+      "sex": "all"
+    },
+    "lower": 150,
+    "upper": 300,
+    "unit": "equivalent_min/week",
+    "interpretation": "recommended_range_not_harm_upper_limit"
+  },
+  {
+    "ruleId": "adult-strength-2021",
+    "sourceId": "guideline_2021",
+    "sourceLocator": "（五）第2条",
+    "version": "2021",
+    "metricId": "strength_days",
+    "definitionId": "distinct_strength_training_dates_per_week",
+    "group": {
+      "ageMin": 18,
+      "ageMax": 64,
+      "sex": "all"
+    },
+    "lower": 2,
+    "upper": null,
+    "unit": "days/week"
+  }
+]

@@ -1,0 +1,2644 @@
+[
+  {
+    "id": "activity-1",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "residence": "urban"
+    },
+    "statistic": "rate",
+    "value": 24.3,
+    "ci95": [
+      22.7,
+      25.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-2",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "residence": "urban"
+    },
+    "statistic": "rate",
+    "value": 19.8,
+    "ci95": [
+      17.8,
+      21.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-3",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "residence": "urban"
+    },
+    "statistic": "rate",
+    "value": 22.0,
+    "ci95": [
+      20.4,
+      22.7
+    ],
+    "unit": "%",
+    "qualityNote": "原表合计城市 CI 为20.4–22.7，保留原值，未自行修正。"
+  },
+  {
+    "id": "activity-4",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "residence": "rural"
+    },
+    "statistic": "rate",
+    "value": 24.6,
+    "ci95": [
+      22.6,
+      26.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-5",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "residence": "rural"
+    },
+    "statistic": "rate",
+    "value": 20.7,
+    "ci95": [
+      18.6,
+      22.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-6",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "residence": "rural"
+    },
+    "statistic": "rate",
+    "value": 22.6,
+    "ci95": [
+      20.7,
+      24.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-7",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": 29,
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 27.5,
+    "ci95": [
+      24.9,
+      30.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-8",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": 29,
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 25.3,
+    "ci95": [
+      22.8,
+      27.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-9",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": 29,
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 26.4,
+    "ci95": [
+      24.4,
+      28.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-10",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 30,
+      "ageMax": 39,
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 26.6,
+    "ci95": [
+      24.2,
+      29.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-11",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 30,
+      "ageMax": 39,
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 20.1,
+    "ci95": [
+      18.1,
+      22.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-12",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 30,
+      "ageMax": 39,
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 23.4,
+    "ci95": [
+      21.5,
+      25.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-13",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 40,
+      "ageMax": 49,
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 22.0,
+    "ci95": [
+      20.4,
+      23.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-14",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 40,
+      "ageMax": 49,
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 15.6,
+    "ci95": [
+      13.7,
+      17.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-15",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 40,
+      "ageMax": 49,
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 18.8,
+    "ci95": [
+      17.3,
+      20.4
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-16",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 50,
+      "ageMax": 59,
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 20.8,
+    "ci95": [
+      19.3,
+      22.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-17",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 50,
+      "ageMax": 59,
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 15.4,
+    "ci95": [
+      13.9,
+      17.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-18",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 50,
+      "ageMax": 59,
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 18.1,
+    "ci95": [
+      16.7,
+      19.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-19",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 60,
+      "ageMax": 69,
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 20.8,
+    "ci95": [
+      19.5,
+      22.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-20",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 60,
+      "ageMax": 69,
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 17.2,
+    "ci95": [
+      15.8,
+      18.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-21",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 60,
+      "ageMax": 69,
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 19.0,
+    "ci95": [
+      17.8,
+      20.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-22",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 70,
+      "ageMax": null,
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 27.2,
+    "ci95": [
+      25.3,
+      28.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-23",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 70,
+      "ageMax": null,
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 29.5,
+    "ci95": [
+      27.5,
+      31.4
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-24",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 70,
+      "ageMax": null,
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 28.4,
+    "ci95": [
+      26.9,
+      29.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-25",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "education": "primary_or_less"
+    },
+    "statistic": "rate",
+    "value": 23.0,
+    "ci95": [
+      21.4,
+      24.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-26",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "education": "primary_or_less"
+    },
+    "statistic": "rate",
+    "value": 18.8,
+    "ci95": [
+      17.4,
+      20.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-27",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "education": "primary_or_less"
+    },
+    "statistic": "rate",
+    "value": 20.5,
+    "ci95": [
+      19.2,
+      21.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-28",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "education": "junior"
+    },
+    "statistic": "rate",
+    "value": 24.2,
+    "ci95": [
+      22.5,
+      25.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-29",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "education": "junior"
+    },
+    "statistic": "rate",
+    "value": 18.7,
+    "ci95": [
+      16.5,
+      21.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-30",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "education": "junior"
+    },
+    "statistic": "rate",
+    "value": 21.8,
+    "ci95": [
+      20.0,
+      23.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-31",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "education": "senior"
+    },
+    "statistic": "rate",
+    "value": 25.1,
+    "ci95": [
+      22.6,
+      27.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-32",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "education": "senior"
+    },
+    "statistic": "rate",
+    "value": 21.0,
+    "ci95": [
+      17.8,
+      24.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-33",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "education": "senior"
+    },
+    "statistic": "rate",
+    "value": 23.3,
+    "ci95": [
+      20.9,
+      25.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-34",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "education": "college_plus"
+    },
+    "statistic": "rate",
+    "value": 26.3,
+    "ci95": [
+      23.1,
+      29.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-35",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "education": "college_plus"
+    },
+    "statistic": "rate",
+    "value": 24.9,
+    "ci95": [
+      22.3,
+      27.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-36",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "education": "college_plus"
+    },
+    "statistic": "rate",
+    "value": 25.5,
+    "ci95": [
+      23.3,
+      27.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-37",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "incomeCny": "<6000"
+    },
+    "statistic": "rate",
+    "value": 24.4,
+    "ci95": [
+      22.0,
+      26.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-38",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "incomeCny": "<6000"
+    },
+    "statistic": "rate",
+    "value": 21.7,
+    "ci95": [
+      19.7,
+      23.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-39",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "incomeCny": "<6000"
+    },
+    "statistic": "rate",
+    "value": 23.1,
+    "ci95": [
+      21.3,
+      25.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-40",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "incomeCny": "6000-11999"
+    },
+    "statistic": "rate",
+    "value": 25.1,
+    "ci95": [
+      21.7,
+      28.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-41",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "incomeCny": "6000-11999"
+    },
+    "statistic": "rate",
+    "value": 18.9,
+    "ci95": [
+      16.8,
+      20.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-42",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "incomeCny": "6000-11999"
+    },
+    "statistic": "rate",
+    "value": 22.1,
+    "ci95": [
+      19.5,
+      24.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-43",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "incomeCny": "12000-23999"
+    },
+    "statistic": "rate",
+    "value": 22.4,
+    "ci95": [
+      20.8,
+      24.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-44",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "incomeCny": "12000-23999"
+    },
+    "statistic": "rate",
+    "value": 17.1,
+    "ci95": [
+      15.4,
+      18.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-45",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "incomeCny": "12000-23999"
+    },
+    "statistic": "rate",
+    "value": 19.8,
+    "ci95": [
+      18.4,
+      21.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-46",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "incomeCny": "24000+"
+    },
+    "statistic": "rate",
+    "value": 24.9,
+    "ci95": [
+      22.9,
+      26.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-47",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "incomeCny": "24000+"
+    },
+    "statistic": "rate",
+    "value": 20.3,
+    "ci95": [
+      18.3,
+      22.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-48",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "incomeCny": "24000+"
+    },
+    "statistic": "rate",
+    "value": 22.6,
+    "ci95": [
+      20.9,
+      24.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-49",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "incomeCny": "unknown"
+    },
+    "statistic": "rate",
+    "value": 25.2,
+    "ci95": [
+      22.6,
+      27.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-50",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "incomeCny": "unknown"
+    },
+    "statistic": "rate",
+    "value": 22.7,
+    "ci95": [
+      19.1,
+      26.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-51",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "incomeCny": "unknown"
+    },
+    "statistic": "rate",
+    "value": 23.9,
+    "ci95": [
+      21.0,
+      26.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-52",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "agriculture"
+    },
+    "statistic": "rate",
+    "value": 20.0,
+    "ci95": [
+      18.4,
+      21.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-53",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "agriculture"
+    },
+    "statistic": "rate",
+    "value": 18.4,
+    "ci95": [
+      16.3,
+      20.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-54",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "agriculture"
+    },
+    "statistic": "rate",
+    "value": 19.2,
+    "ci95": [
+      17.5,
+      20.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-55",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "production_transport"
+    },
+    "statistic": "rate",
+    "value": 25.6,
+    "ci95": [
+      22.7,
+      28.4
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-56",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "production_transport"
+    },
+    "statistic": "rate",
+    "value": 19.5,
+    "ci95": [
+      15.4,
+      23.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-57",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "production_transport"
+    },
+    "statistic": "rate",
+    "value": 24.0,
+    "ci95": [
+      21.5,
+      26.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-58",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "commerce_service"
+    },
+    "statistic": "rate",
+    "value": 26.6,
+    "ci95": [
+      23.0,
+      30.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-59",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "commerce_service"
+    },
+    "statistic": "rate",
+    "value": 20.1,
+    "ci95": [
+      17.5,
+      22.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-60",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "commerce_service"
+    },
+    "statistic": "rate",
+    "value": 23.6,
+    "ci95": [
+      21.1,
+      26.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-61",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "office_technical"
+    },
+    "statistic": "rate",
+    "value": 29.0,
+    "ci95": [
+      25.8,
+      32.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-62",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "office_technical"
+    },
+    "statistic": "rate",
+    "value": 26.4,
+    "ci95": [
+      23.3,
+      29.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-63",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "office_technical"
+    },
+    "statistic": "rate",
+    "value": 27.8,
+    "ci95": [
+      25.2,
+      30.4
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-64",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "other_worker"
+    },
+    "statistic": "rate",
+    "value": 25.5,
+    "ci95": [
+      23.0,
+      28.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-65",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "other_worker"
+    },
+    "statistic": "rate",
+    "value": 21.3,
+    "ci95": [
+      17.5,
+      25.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-66",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "other_worker"
+    },
+    "statistic": "rate",
+    "value": 23.9,
+    "ci95": [
+      21.2,
+      26.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-67",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "retired"
+    },
+    "statistic": "rate",
+    "value": 19.8,
+    "ci95": [
+      17.7,
+      21.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-68",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "retired"
+    },
+    "statistic": "rate",
+    "value": 13.0,
+    "ci95": [
+      11.5,
+      14.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-69",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "retired"
+    },
+    "statistic": "rate",
+    "value": 16.0,
+    "ci95": [
+      14.6,
+      17.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-70",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "housework"
+    },
+    "statistic": "rate",
+    "value": 26.7,
+    "ci95": [
+      24.2,
+      29.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-71",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "housework"
+    },
+    "statistic": "rate",
+    "value": 18.9,
+    "ci95": [
+      17.2,
+      20.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-72",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "housework"
+    },
+    "statistic": "rate",
+    "value": 20.3,
+    "ci95": [
+      18.7,
+      21.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-73",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "occupation": "student_unemployed"
+    },
+    "statistic": "rate",
+    "value": 30.0,
+    "ci95": [
+      25.6,
+      34.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-74",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "occupation": "student_unemployed"
+    },
+    "statistic": "rate",
+    "value": 23.3,
+    "ci95": [
+      20.0,
+      26.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-75",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "occupation": "student_unemployed"
+    },
+    "statistic": "rate",
+    "value": 26.7,
+    "ci95": [
+      23.6,
+      29.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-76",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "regionId": "north",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 29.6,
+    "ci95": [
+      25.1,
+      34.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-77",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "regionId": "north",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 27.1,
+    "ci95": [
+      20.3,
+      33.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-78",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "regionId": "north",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 28.4,
+    "ci95": [
+      22.9,
+      33.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-79",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "regionId": "northeast",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 21.8,
+    "ci95": [
+      16.9,
+      26.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-80",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "regionId": "northeast",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 19.0,
+    "ci95": [
+      12.8,
+      25.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-81",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "regionId": "northeast",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 20.4,
+    "ci95": [
+      15.1,
+      25.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-82",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "regionId": "east",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 26.2,
+    "ci95": [
+      23.6,
+      28.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-83",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "regionId": "east",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 20.3,
+    "ci95": [
+      17.8,
+      22.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-84",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "regionId": "east",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 23.2,
+    "ci95": [
+      20.9,
+      25.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-85",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "regionId": "central",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 25.7,
+    "ci95": [
+      21.3,
+      30.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-86",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "regionId": "central",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 21.0,
+    "ci95": [
+      16.6,
+      25.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-87",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "regionId": "central",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 23.3,
+    "ci95": [
+      19.1,
+      27.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-88",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "regionId": "south",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 22.8,
+    "ci95": [
+      20.0,
+      25.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-89",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "regionId": "south",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 18.1,
+    "ci95": [
+      14.8,
+      21.4
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-90",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "regionId": "south",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 20.5,
+    "ci95": [
+      18.0,
+      23.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-91",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "regionId": "southwest",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 18.5,
+    "ci95": [
+      15.4,
+      21.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-92",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "regionId": "southwest",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 15.4,
+    "ci95": [
+      12.1,
+      18.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-93",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "regionId": "southwest",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 17.0,
+    "ci95": [
+      14.0,
+      19.9
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-94",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "regionId": "northwest",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 22.6,
+    "ci95": [
+      19.3,
+      26.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-95",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "regionId": "northwest",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 19.9,
+    "ci95": [
+      17.2,
+      22.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-96",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "regionId": "northwest",
+      "regionSchemeId": "geographic_seven"
+    },
+    "statistic": "rate",
+    "value": 21.3,
+    "ci95": [
+      18.5,
+      24.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-97",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "shortSleep": "yes"
+    },
+    "statistic": "rate",
+    "value": 23.0,
+    "ci95": [
+      21.0,
+      25.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-98",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "shortSleep": "yes"
+    },
+    "statistic": "rate",
+    "value": 20.9,
+    "ci95": [
+      18.5,
+      23.4
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-99",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "shortSleep": "yes"
+    },
+    "statistic": "rate",
+    "value": 22.0,
+    "ci95": [
+      19.9,
+      24.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-100",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "shortSleep": "no"
+    },
+    "statistic": "rate",
+    "value": 24.8,
+    "ci95": [
+      23.4,
+      26.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-101",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "shortSleep": "no"
+    },
+    "statistic": "rate",
+    "value": 20.0,
+    "ci95": [
+      18.5,
+      21.5
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-102",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "shortSleep": "no"
+    },
+    "statistic": "rate",
+    "value": 22.4,
+    "ci95": [
+      21.1,
+      23.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-103",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "sedentaryHours": "<4"
+    },
+    "statistic": "rate",
+    "value": 20.3,
+    "ci95": [
+      18.8,
+      21.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-104",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "sedentaryHours": "<4"
+    },
+    "statistic": "rate",
+    "value": 17.2,
+    "ci95": [
+      15.2,
+      19.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-105",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "sedentaryHours": "<4"
+    },
+    "statistic": "rate",
+    "value": 18.7,
+    "ci95": [
+      17.1,
+      20.3
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-106",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "sedentaryHours": "4-5.9"
+    },
+    "statistic": "rate",
+    "value": 22.2,
+    "ci95": [
+      20.2,
+      24.1
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-107",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "sedentaryHours": "4-5.9"
+    },
+    "statistic": "rate",
+    "value": 18.1,
+    "ci95": [
+      16.2,
+      20.0
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-108",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "sedentaryHours": "4-5.9"
+    },
+    "statistic": "rate",
+    "value": 20.2,
+    "ci95": [
+      18.5,
+      21.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-109",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "sedentaryHours": "6-7.9"
+    },
+    "statistic": "rate",
+    "value": 28.2,
+    "ci95": [
+      15.0,
+      31.4
+    ],
+    "unit": "%",
+    "qualityNote": "原表男性6.0～组CI下界印为15.0，保留原值，未自行修正。"
+  },
+  {
+    "id": "activity-110",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "sedentaryHours": "6-7.9"
+    },
+    "statistic": "rate",
+    "value": 22.5,
+    "ci95": [
+      20.3,
+      24.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-111",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "sedentaryHours": "6-7.9"
+    },
+    "statistic": "rate",
+    "value": 25.5,
+    "ci95": [
+      23.1,
+      27.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-112",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male",
+      "sedentaryHours": "8+"
+    },
+    "statistic": "rate",
+    "value": 34.6,
+    "ci95": [
+      32.1,
+      37.2
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-113",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female",
+      "sedentaryHours": "8+"
+    },
+    "statistic": "rate",
+    "value": 28.5,
+    "ci95": [
+      26.1,
+      30.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-114",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "sedentaryHours": "8+"
+    },
+    "statistic": "rate",
+    "value": 31.5,
+    "ci95": [
+      29.4,
+      33.6
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-115",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 24.4,
+    "ci95": [
+      23.0,
+      25.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-116",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 20.2,
+    "ci95": [
+      18.6,
+      21.8
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-117",
+    "sourceId": "activity_2018",
+    "sourceLocator": "表2",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "insufficient_activity",
+    "definitionId": "gpaq_2018_10min_total_equivalent_lt150",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 22.3,
+    "ci95": [
+      20.9,
+      23.7
+    ],
+    "unit": "%"
+  },
+  {
+    "id": "activity-118",
+    "sourceId": "activity_2018",
+    "sourceLocator": "结果3；图1",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "domain_activity_equivalent",
+    "definitionId": "gpaq_2018_10min_domain_equivalent",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "domain": "work"
+    },
+    "statistic": "mean",
+    "value": 958.6,
+    "ci95": [
+      911.4,
+      1005.8
+    ],
+    "unit": "equivalent_min/week"
+  },
+  {
+    "id": "activity-119",
+    "sourceId": "activity_2018",
+    "sourceLocator": "结果3；图1",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "domain_activity_equivalent",
+    "definitionId": "gpaq_2018_10min_domain_equivalent",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "domain": "transport"
+    },
+    "statistic": "mean",
+    "value": 234.5,
+    "ci95": [
+      224.7,
+      244.2
+    ],
+    "unit": "equivalent_min/week"
+  },
+  {
+    "id": "activity-120",
+    "sourceId": "activity_2018",
+    "sourceLocator": "结果3；图1",
+    "surveyRoundId": "2018",
+    "observationYear": 2018,
+    "metricId": "domain_activity_equivalent",
+    "definitionId": "gpaq_2018_10min_domain_equivalent",
+    "group": {
+      "ageMin": 18,
+      "ageMax": null,
+      "sex": "all",
+      "domain": "leisure"
+    },
+    "statistic": "mean",
+    "value": 88.6,
+    "ci95": [
+      83.5,
+      93.7
+    ],
+    "unit": "equivalent_min/week"
+  }
+]

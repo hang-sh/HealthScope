@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "caseCount": 6,
+  "weekCountPerCase": 8,
+  "activityRecordCount": 426,
+  "dailyCoverageRecordCount": 336,
+  "measurementSessionCount": 18,
+  "physiqueRecordCount": 108,
+  "derivedBmiCount": 18,
+  "weeklySummaryCount": 48,
+  "referenceMatchCountPerCase": {
+    "physique": 6,
+    "fitness": 4,
+    "activity": 1
+  },
+  "scenarioAssertionsPassed": 8
+}

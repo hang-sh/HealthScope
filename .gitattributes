@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.csv text eol=crlf
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary
+# Keep downloaded sources and map bytes intact for SHA-256 checks.
+data/raw/** -text
+public/data/geography/*.geojson -text

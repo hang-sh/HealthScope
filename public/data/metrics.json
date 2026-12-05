@@ -1,0 +1,117 @@
+[
+  {
+    "metricId": "height",
+    "label": "身高",
+    "unit": "cm"
+  },
+  {
+    "metricId": "weight",
+    "label": "体重",
+    "unit": "kg"
+  },
+  {
+    "metricId": "waist",
+    "label": "腰围",
+    "unit": "cm"
+  },
+  {
+    "metricId": "hip",
+    "label": "臀围",
+    "unit": "cm"
+  },
+  {
+    "metricId": "body_fat_pct",
+    "label": "体脂率",
+    "unit": "%"
+  },
+  {
+    "metricId": "vital_capacity",
+    "label": "肺活量",
+    "unit": "mL"
+  },
+  {
+    "metricId": "cardiorespiratory_test",
+    "label": "心肺耐力测试值",
+    "unit": "mL/kg/min"
+  },
+  {
+    "metricId": "grip_strength",
+    "label": "握力",
+    "unit": "kg"
+  },
+  {
+    "metricId": "back_strength",
+    "label": "背力",
+    "unit": "kg"
+  },
+  {
+    "metricId": "vertical_jump",
+    "label": "纵跳",
+    "unit": "cm"
+  },
+  {
+    "metricId": "pushup_variant",
+    "label": "俯卧撑（男）/跪卧撑（女）",
+    "unit": "count"
+  },
+  {
+    "metricId": "situps_1min",
+    "label": "1分钟仰卧起坐",
+    "unit": "count"
+  },
+  {
+    "metricId": "sit_and_reach",
+    "label": "坐位体前屈",
+    "unit": "cm"
+  },
+  {
+    "metricId": "single_leg_stand",
+    "label": "闭眼单脚站立",
+    "unit": "s"
+  },
+  {
+    "metricId": "choice_reaction",
+    "label": "选择反应时",
+    "unit": "s"
+  },
+  {
+    "metricId": "sitting_height",
+    "label": "坐高",
+    "unit": "cm"
+  },
+  {
+    "metricId": "chest",
+    "label": "胸围",
+    "unit": "cm"
+  },
+  {
+    "metricId": "standing_long_jump",
+    "label": "立定跳远",
+    "unit": "cm"
+  },
+  {
+    "metricId": "obstacle_run_15m",
+    "label": "15米绕障碍跑",
+    "unit": "s"
+  },
+  {
+    "metricId": "continuous_jump",
+    "label": "双脚连续跳",
+    "unit": "s"
+  },
+  {
+    "metricId": "balance_beam",
+    "label": "走平衡木",
+    "unit": "s"
+  },
+  {
+    "metricId": "step_2min",
+    "label": "2分钟原地高抬腿",
+    "unit": "count"
+  },
+  {
+    "metricId": "sit_stand_30s",
+    "label": "30秒坐站",
+    "unit": "count"
+  }
+]

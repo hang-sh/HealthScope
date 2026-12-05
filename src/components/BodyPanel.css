@@ -1,0 +1,106 @@
+.body-compact-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.body-compact-panel .panel-heading { flex: 0 0 auto; padding-bottom: 8px; }
+.body-view-tabs { display: flex; width: 100%; flex: 0 0 auto; }
+.body-view-tabs { margin-bottom: 7px; }
+.body-view-tabs button { flex: 1; }
+.body-compact-panel .body-view-tabs button { padding: 6px 9px; }
+.ref-dot { width: 7px; height: 7px; border-radius: 50%; background: #df724b; }
+.ref-square { width: 6px; height: 6px; border-radius: 1px; background: #685a4b; }
+.body-measurement-source { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding-top: 3px; font-size: 12px; line-height: 1.4; color: var(--muted); flex: 0 0 auto; }
+.body-measurement-source > span { text-align: right; }
+.body-compact-panel .body-measurement-mode { padding: 2px; gap: 1px; }
+.body-compact-panel .body-measurement-mode button { font-size: 12px; padding: 5px 7px; }
+.body-recover { padding: 4px 0; color: var(--accent-strong); border: 0; background: transparent; cursor: pointer; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.body-bottom-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 7px; color: var(--muted); flex: 0 0 auto; }
+.physique-bmi { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12px; line-height: 1.4; }
+.physique-bmi strong { font-size: 19px; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.physique-bmi small { font-size: 11px; }
+.body-score-context { color: var(--muted); font-size: 11px; line-height: 1.4; text-align: right; }
+
+.body-matrix-controls { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 6px; flex: 0 0 auto; }
+.body-compact-panel .body-sex-tabs { padding: 2px; gap: 1px; }
+.body-compact-panel .body-sex-tabs button { padding: 4px 8px; font-size: 12px; }
+.body-matrix-period { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.body-largest { padding: 4px 0 4px 4px; border: 0; background: transparent; color: var(--accent-strong); font-size: 12px; white-space: nowrap; }
+.body-largest:hover { text-decoration: underline; text-underline-offset: 3px; }
+.body-change-matrix { display: grid; grid-template-columns: 47px repeat(8, minmax(0, 1fr)); gap: 3px; flex: 0 0 auto; }
+.body-matrix-row { display: contents; }
+.body-matrix-unit, .body-matrix-age { font-size: 11px; color: var(--muted); text-align: center; line-height: 15px; white-space: nowrap; }
+.body-matrix-unit { text-align: left; font-size: 11px; }
+.body-matrix-label { display: flex; align-items: center; font-size: 11px; color: var(--ink); white-space: nowrap; }
+.body-matrix-cell { height: 24px; min-width: 0; padding: 0; border: 1px solid transparent; border-radius: 4px; color: #51362c; font-size: 11px; font-weight: 550; line-height: 1; font-variant-numeric: tabular-nums; }
+.body-matrix-cell[aria-pressed="true"] { border-color: #8c3e25; box-shadow: inset 0 0 0 1px #8c3e25; font-weight: 750; }
+.body-matrix-cell:hover { border-color: #a66b4d; }
+.body-matrix-cell:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.body-change-legend { display: flex; gap: 10px; align-items: center; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 14px; flex: 0 0 auto; }
+.body-change-legend span { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+.body-change-legend span:last-child { margin-left: auto; }
+.body-change-legend i { display: inline-block; width: 10px; height: 7px; border-radius: 2px; }
+.body-change-negative { background: #ddb2c1; }
+.body-change-positive { background: #eea06a; }
+.body-matrix-finding { margin: 3px 0 0; font-size: 10px; color: var(--ink); line-height: 17px; white-space: nowrap; letter-spacing: -.015em; flex: 0 0 auto; }
+.body-matrix-finding strong { color: var(--accent-strong); font-weight: 650; }
+.body-matrix-caveat { margin: 0; font-size: 10px; color: var(--muted); line-height: 14px; flex: 0 0 auto; }
+.body-population-view .panel-heading { padding-bottom: 6px; }
+.body-population-view .body-view-tabs { margin-bottom: 4px; padding: 2px; }
+.body-population-view .body-view-tabs button { padding: 3px 9px; font-size: 12px; }
+.body-population-view .body-matrix-controls { margin-bottom: 4px; }
+.body-population-view .body-sex-tabs button { padding: 3px 8px; }
+.body-population-view .body-matrix-cell { height: 23px; }
+.body-population-view .body-matrix-finding { margin-top: 2px; line-height: 16px; }
+.body-population-view .body-matrix-caveat { line-height: 13px; }
+.body-population-view .body-measurement-mode button { padding: 3px 7px; font-size: 11px; }
+.body-population-view .body-measurement-source { font-size: 11px; padding-top: 5px; }
+.body-three-comparison { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); margin-top: 5px; padding-top: 6px; }
+.body-comparison-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; line-height: 18px; flex: 0 0 auto; }
+.body-comparison-heading h3 { color: var(--ink); font-size: 13px; font-weight: 650; white-space: nowrap; }
+.body-comparison-heading > span { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.body-comparison-context { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; color: var(--muted); font-size: 10px; line-height: 17px; flex: 0 0 auto; }
+.body-comparison-context > span { min-width: 0; }
+.body-comparison-context .body-follow-case { white-space: nowrap; flex: 0 0 auto; }
+.body-comparison-legend { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; line-height: 16px; margin-bottom: 2px; flex: 0 0 auto; }
+.body-comparison-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.body-comparison-legend i { display: inline-block; flex: 0 0 auto; width: 7px; height: 7px; }
+.body-marker-before { border: 1.5px solid #987958; border-radius: 50%; background: var(--paper); }
+.body-marker-after { border-radius: 50%; background: #ca6a39; }
+.body-marker-case { transform: rotate(45deg); background: #7d4a53; }
+.body-comparison-rows { display: grid; grid-template-rows: repeat(3, minmax(46px, 1fr)); flex: 1 1 auto; min-height: 142px; gap: 2px; }
+.body-comparison-row { display: flex; flex-direction: column; width: 100%; min-width: 0; min-height: 0; padding: 3px 5px 0; text-align: left; border: 1px solid transparent; border-radius: 6px; background: #fbf7f1; }
+.body-comparison-row[aria-pressed="true"] { background: #f8ebdb; border-color: #dfb186; }
+.body-comparison-row:hover { border-color: #c49d7e; }
+.body-comparison-row:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.body-comparison-values { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; width: 100%; font-size: 11px; line-height: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.body-comparison-metric { color: var(--ink); font-weight: 600; flex: 0 0 auto; }
+.body-comparison-metric small { color: var(--muted); font-size: 9px; font-weight: 400; margin-left: 4px; }
+.body-comparison-means { display: inline-flex; align-items: baseline; gap: 3px; color: #806448; flex: 0 0 auto; }
+.body-comparison-arrow { color: var(--muted); font-size: 10px; }
+.body-comparison-means strong { color: #b65a2b; font-weight: 600; }
+.body-comparison-person { display: inline-flex; align-items: baseline; gap: 4px; color: #7d4a53; font-size: 10px; }
+.body-comparison-person b { font-size: 10px; font-weight: 600; }
+.body-comparison-axis { display: block; width: 100%; height: 26px; min-height: 26px; flex: 0 0 26px; overflow: visible; }
+.body-comparison-axis text { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 779px) {
+  .body-compact-panel { min-height: 493px; }
+}
+
+.body-follow-case { border: 0; background: none; padding: 0 0 0 5px; color: var(--accent-strong); font-size: inherit; line-height: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.body-compact-panel { container-type: size; container-name: body-panel; }
+.body-comparison-row { justify-content: center; }
+.body-comparison-axis-expanded { display: none; }
+@container body-panel (min-height: 650px) {
+  .body-comparison-axis { display: none; }
+  .body-comparison-row { justify-content: space-between; }
+  .body-comparison-axis-expanded { display: block; width: 100%; height: 100%; max-height: 95px; min-height: 0; flex: 1; }
+  .body-comparison-axis-expanded text { font-family: inherit; font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+}
+
+.body-personal-view .panel-heading { padding-bottom: 5px; }
+.body-personal-view .body-view-tabs { padding: 2px; margin-bottom: 4px; }
+.body-personal-view .body-view-tabs button { font-size: 12px; line-height: 16px; padding: 4px 8px; }
+.body-personal-view .body-measurement-source { padding-top: 3px; font-size: 10px; }
+.body-personal-view .body-measurement-mode button { font-size: 11px; line-height: 14px; padding: 3px 6px; }
+.body-personal-view .body-bottom-note { padding-top: 3px; margin-top: 3px; }
+.body-personal-view .physique-bmi { font-size: 10px; }
+.body-personal-view .physique-bmi strong { font-size: 14px; line-height: 16px; }
+.body-personal-view .physique-bmi small, .body-personal-view .body-score-context { font-size: 10px; line-height: 14px; }

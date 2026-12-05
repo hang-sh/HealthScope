@@ -1,0 +1,469 @@
+[
+  {
+    "sourceId": "fitness_2025",
+    "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/content.html",
+    "localPath": "data/raw/fitness_2025",
+    "retrievedOn": "2026-12-05",
+    "images": [
+      {
+        "file": "01.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323108.jpg",
+        "sha256": "8763f700b5ea9fc9e4ed4f0be1972685669a0dcee74c8449e081683b23c5341c"
+      },
+      {
+        "file": "02.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323109.jpg",
+        "sha256": "022fa26e7226759cae3e0d43bb46e587528147ad7e08d69efbbb431988d72fef"
+      },
+      {
+        "file": "03.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323110.jpg",
+        "sha256": "c7e363a857e17e3e433e89314cd0d6f8243e3876208f29ad32f96a5c8afa51a9"
+      },
+      {
+        "file": "04.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323111.jpg",
+        "sha256": "61ccc05202e3034d406766077b03548766d2eb7558e8d6130ff437b9cdd42348"
+      },
+      {
+        "file": "05.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323112.jpg",
+        "sha256": "c1735838092e744a983427af28ca60982183e47dc223978fac8c8f3bc7b69b74"
+      },
+      {
+        "file": "06.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323113.jpg",
+        "sha256": "61d23e7106a18bc9d177650f2d7647259e0bd1e89dbb5bea2e16e3bc2ac921a1"
+      },
+      {
+        "file": "07.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323114.jpg",
+        "sha256": "17aa7f5942109de9802ffd20bf19018c0fa3dcdd94f2c5c20ae175b2138fbfd2"
+      },
+      {
+        "file": "08.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323115.jpg",
+        "sha256": "d380a68ca5c42ae2f8b635cdd01e9d0d4e8532e2dad6ae39f297d41e8b6624d6"
+      },
+      {
+        "file": "09.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323116.jpg",
+        "sha256": "0beb23263a7f051f397bda838d7a6136f571d02a390389d0072bfb510ef71d55"
+      },
+      {
+        "file": "10.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323117.jpg",
+        "sha256": "fb9950c6142f1c5ced6bbcd3c27f36b211590fbb36450026ba3c75101c48c4c9"
+      },
+      {
+        "file": "11.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323118.jpg",
+        "sha256": "9cccee1971fbb5310b6e65009c944c31d6a280af3fa84cd7b218055e2394cefe"
+      },
+      {
+        "file": "12.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323119.jpg",
+        "sha256": "97e52b62bce8ff25ddb24b2bb5da1f0548da5f30908c9374975ef467cedb0e6f"
+      },
+      {
+        "file": "13.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323180.jpg",
+        "sha256": "47673ad22b3272a69f8e29584977698cbab41ff40db14867997849cd81230040"
+      },
+      {
+        "file": "14.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323181.jpg",
+        "sha256": "cedc597c1df2ff98afb5e31f36888aac0a57435db17dd48985a90faffcce857d"
+      },
+      {
+        "file": "15.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322175/part/29323182.jpg",
+        "sha256": "4bb4ed7d4c0f2c28e860355580a05271535d52a63e60b67ca3c5517dc690d492"
+      }
+    ],
+    "sha256": {
+      "01.jpg": "8763f700b5ea9fc9e4ed4f0be1972685669a0dcee74c8449e081683b23c5341c",
+      "02.jpg": "022fa26e7226759cae3e0d43bb46e587528147ad7e08d69efbbb431988d72fef",
+      "03.jpg": "c7e363a857e17e3e433e89314cd0d6f8243e3876208f29ad32f96a5c8afa51a9",
+      "04.jpg": "61ccc05202e3034d406766077b03548766d2eb7558e8d6130ff437b9cdd42348",
+      "05.jpg": "c1735838092e744a983427af28ca60982183e47dc223978fac8c8f3bc7b69b74",
+      "06.jpg": "61d23e7106a18bc9d177650f2d7647259e0bd1e89dbb5bea2e16e3bc2ac921a1",
+      "07.jpg": "17aa7f5942109de9802ffd20bf19018c0fa3dcdd94f2c5c20ae175b2138fbfd2",
+      "08.jpg": "d380a68ca5c42ae2f8b635cdd01e9d0d4e8532e2dad6ae39f297d41e8b6624d6",
+      "09.jpg": "0beb23263a7f051f397bda838d7a6136f571d02a390389d0072bfb510ef71d55",
+      "10.jpg": "fb9950c6142f1c5ced6bbcd3c27f36b211590fbb36450026ba3c75101c48c4c9",
+      "11.jpg": "9cccee1971fbb5310b6e65009c944c31d6a280af3fa84cd7b218055e2394cefe",
+      "12.jpg": "97e52b62bce8ff25ddb24b2bb5da1f0548da5f30908c9374975ef467cedb0e6f",
+      "13.jpg": "47673ad22b3272a69f8e29584977698cbab41ff40db14867997849cd81230040",
+      "14.jpg": "cedc597c1df2ff98afb5e31f36888aac0a57435db17dd48985a90faffcce857d",
+      "15.jpg": "4bb4ed7d4c0f2c28e860355580a05271535d52a63e60b67ca3c5517dc690d492",
+      "source.html": "5b1ae58b7f1e823fd536236966c417151b82e5f240f6e9ae66fa3646da53465b",
+      "tables.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "title": "2025年全民健身活动状况调查公报",
+    "publicationYear": 2025,
+    "extractionScope": "结构化录入图1、图2、图4及两类运动参与指标的性别/城乡/七区域边际比例。其余页保留原图。 时间口径按首页核对，2025轮次的时期资料为2024年度。",
+    "verificationMethod": "同一整理流程人工对照原表；结构检查；2025成年240格另以OCR定位交叉比较。未进行独立双人复核。"
+  },
+  {
+    "sourceId": "physique_2025",
+    "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/content.html",
+    "localPath": "data/raw/physique_2025",
+    "retrievedOn": "2026-12-05",
+    "images": [
+      {
+        "file": "01.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323073.jpg",
+        "sha256": "c9d56bc7961330a11693dd0105114644ccc35eec6d3840e35c0f235fa095f7a4"
+      },
+      {
+        "file": "02.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323074.jpg",
+        "sha256": "53c5f0d8c70dcf64fc8e6ffaf5d576a6b048684ec2ae8bb9b7d95da36aa45be5"
+      },
+      {
+        "file": "03.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323075.jpg",
+        "sha256": "96f63920f4dd2fdf74747dc9a1d42cf740426ac03c62d7c33f2134c89dc45f63"
+      },
+      {
+        "file": "04.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323076.jpg",
+        "sha256": "8c69170b4540b6819bef80705e1b6d5a2568472cd0b39b93153c3c79339e10bb"
+      },
+      {
+        "file": "05.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323077.jpg",
+        "sha256": "9f0527e331e760420d109a068e35b93aceffb622914fec0cbbee63a8824ac6b4"
+      },
+      {
+        "file": "06.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323078.jpg",
+        "sha256": "7f827786e549d4d02df94ddd7a84f7ef6a23652fb43fdb2d569500b1e0dd01ee"
+      },
+      {
+        "file": "07.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323079.jpg",
+        "sha256": "2ddcffc256561bee2f5479cc7cbaef645677401e7769b6b958602df92b6fcece"
+      },
+      {
+        "file": "08.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323200.jpg",
+        "sha256": "dcc6ff778aefd95c983ccc069d48abb9a4c7640ff756441ac25368f4de832dbb"
+      },
+      {
+        "file": "09.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323201.jpg",
+        "sha256": "63d3974256cb01e2beb755c750d961a5626e85d480616d79b1c61e68f07ea22a"
+      },
+      {
+        "file": "10.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323202.jpg",
+        "sha256": "c91a8fcfc0afc37207e26c0e8fb1307699eb8f5538987979d8038eeb848a5532"
+      },
+      {
+        "file": "11.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323203.jpg",
+        "sha256": "367b724e4c31a82af6d4b61e5ccce59033793e6cf086bfbf89046e2c92c88308"
+      },
+      {
+        "file": "12.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323204.jpg",
+        "sha256": "206f84a426c4d66cc9b2d6166bbecb71f4454af06d14067ee6bda620c84c2047"
+      },
+      {
+        "file": "13.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323205.jpg",
+        "sha256": "2dfe9dabe06931856a96e6321a05673bb80e54dd28f2f13de4abe43e8f7c0b25"
+      },
+      {
+        "file": "14.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323206.jpg",
+        "sha256": "0a8a50aefa6b492355bdb2b966284c1396e2f4561f0a5187265ef98f71cd546f"
+      },
+      {
+        "file": "15.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323207.jpg",
+        "sha256": "92fc2f0c9781092b9cced95a21c98897b338640fe4e017bdb64fe8910a92dc63"
+      },
+      {
+        "file": "16.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323208.jpg",
+        "sha256": "d7e56a8839b544d5e42b0755a07eeb400e2527af014dcc0447a567840a8b121b"
+      },
+      {
+        "file": "17.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323209.jpg",
+        "sha256": "cef5521a9e4dfde6587cedc3c540fb69c925648d155882094245222e083f37cc"
+      },
+      {
+        "file": "18.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323210.jpg",
+        "sha256": "8af47a8d1823a1e8e9268fd671fe914baf88d962aa0033a71e1509a0e775d59f"
+      },
+      {
+        "file": "19.jpg",
+        "url": "https://www.sport.gov.cn/n315/n20001395/c29322125/part/29323211.jpg",
+        "sha256": "8021bdb943559ac5c60b11b3f5dcff2690ebcfdddaf0a737cd88787e75cba1f4"
+      }
+    ],
+    "sha256": {
+      "01.jpg": "c9d56bc7961330a11693dd0105114644ccc35eec6d3840e35c0f235fa095f7a4",
+      "02.jpg": "53c5f0d8c70dcf64fc8e6ffaf5d576a6b048684ec2ae8bb9b7d95da36aa45be5",
+      "03.jpg": "96f63920f4dd2fdf74747dc9a1d42cf740426ac03c62d7c33f2134c89dc45f63",
+      "04.jpg": "8c69170b4540b6819bef80705e1b6d5a2568472cd0b39b93153c3c79339e10bb",
+      "05.jpg": "9f0527e331e760420d109a068e35b93aceffb622914fec0cbbee63a8824ac6b4",
+      "06.jpg": "7f827786e549d4d02df94ddd7a84f7ef6a23652fb43fdb2d569500b1e0dd01ee",
+      "07.jpg": "2ddcffc256561bee2f5479cc7cbaef645677401e7769b6b958602df92b6fcece",
+      "08.jpg": "dcc6ff778aefd95c983ccc069d48abb9a4c7640ff756441ac25368f4de832dbb",
+      "09.jpg": "63d3974256cb01e2beb755c750d961a5626e85d480616d79b1c61e68f07ea22a",
+      "10.jpg": "c91a8fcfc0afc37207e26c0e8fb1307699eb8f5538987979d8038eeb848a5532",
+      "11.jpg": "367b724e4c31a82af6d4b61e5ccce59033793e6cf086bfbf89046e2c92c88308",
+      "12.jpg": "206f84a426c4d66cc9b2d6166bbecb71f4454af06d14067ee6bda620c84c2047",
+      "13.jpg": "2dfe9dabe06931856a96e6321a05673bb80e54dd28f2f13de4abe43e8f7c0b25",
+      "14.jpg": "0a8a50aefa6b492355bdb2b966284c1396e2f4561f0a5187265ef98f71cd546f",
+      "15.jpg": "92fc2f0c9781092b9cced95a21c98897b338640fe4e017bdb64fe8910a92dc63",
+      "16.jpg": "d7e56a8839b544d5e42b0755a07eeb400e2527af014dcc0447a567840a8b121b",
+      "17.jpg": "cef5521a9e4dfde6587cedc3c540fb69c925648d155882094245222e083f37cc",
+      "18.jpg": "8af47a8d1823a1e8e9268fd671fe914baf88d962aa0033a71e1509a0e775d59f",
+      "19.jpg": "8021bdb943559ac5c60b11b3f5dcff2690ebcfdddaf0a737cd88787e75cba1f4",
+      "source.html": "2779f02b13408e6e3960452c87171605edf435c50affaa268ce47f6613b0d7b8",
+      "tables.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "title": "第六次全国国民体质监测公报",
+    "publicationYear": 2025,
+    "extractionScope": "附表1—3全部单项均值；发布的历史达标序列、当前分组达标率及选定行为关联。",
+    "verificationMethod": "同一整理流程人工对照原表；结构检查；2025成年240格另以OCR定位交叉比较。未进行独立双人复核。"
+  },
+  {
+    "sourceId": "physique_2020",
+    "url": "https://www.sport.gov.cn/kys/n11029/c24335066/content.html",
+    "localPath": "data/raw/physique_2020",
+    "retrievedOn": "2026-12-05",
+    "images": [
+      {
+        "file": "01.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538628.jpg",
+        "sha256": "135d809f2e21e8dfc469f7e570840b6c5e8eb03e652f22a75bbe4d31f95da6df"
+      },
+      {
+        "file": "02.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538629.jpg",
+        "sha256": "0c43918ee60e1b7ac02d2bfcb440562f42d8836576268c8ea5b51a37c1bfded3"
+      },
+      {
+        "file": "03.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538630.jpg",
+        "sha256": "44ae5737af4ad18bab83702c8c08991d830c9cf67c5db2368586c7520f73dd2f"
+      },
+      {
+        "file": "04.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538631.jpg",
+        "sha256": "520a37be8ef2c3f0aa59eab3aa97517dc499b48bc7693f26b606aa29f0c2a563"
+      },
+      {
+        "file": "05.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538632.jpg",
+        "sha256": "f4462ef2252dbe50f04f1eb88ef6ec0c1a73795b4923d0438d09321104dcc98b"
+      },
+      {
+        "file": "06.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538633.jpg",
+        "sha256": "5bd0d270ffa7223b3db924fa399e4056adee07552ff5f6065ecf065d4eaa66bb"
+      },
+      {
+        "file": "07.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538634.jpg",
+        "sha256": "d4d8de2b40ddb08cbd76bc01b44882868f0374c4e57f08248af9fd12127365e8"
+      },
+      {
+        "file": "08.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538635.jpg",
+        "sha256": "fe99687cfa7423e946a0695493f9894940941103fde525f9eb172c50153ae671"
+      },
+      {
+        "file": "09.jpg",
+        "url": "https://www.sport.gov.cn/kys/n11029/c24335066/part/24538637.jpg",
+        "sha256": "3444654aa056d460a6fd7277033cbaab0806a19e399fcbbe7512fd7171c2307c"
+      }
+    ],
+    "sha256": {
+      "01.jpg": "135d809f2e21e8dfc469f7e570840b6c5e8eb03e652f22a75bbe4d31f95da6df",
+      "02.jpg": "0c43918ee60e1b7ac02d2bfcb440562f42d8836576268c8ea5b51a37c1bfded3",
+      "03.jpg": "44ae5737af4ad18bab83702c8c08991d830c9cf67c5db2368586c7520f73dd2f",
+      "04.jpg": "520a37be8ef2c3f0aa59eab3aa97517dc499b48bc7693f26b606aa29f0c2a563",
+      "05.jpg": "f4462ef2252dbe50f04f1eb88ef6ec0c1a73795b4923d0438d09321104dcc98b",
+      "06.jpg": "5bd0d270ffa7223b3db924fa399e4056adee07552ff5f6065ecf065d4eaa66bb",
+      "07.jpg": "d4d8de2b40ddb08cbd76bc01b44882868f0374c4e57f08248af9fd12127365e8",
+      "08.jpg": "fe99687cfa7423e946a0695493f9894940941103fde525f9eb172c50153ae671",
+      "09.jpg": "3444654aa056d460a6fd7277033cbaab0806a19e399fcbbe7512fd7171c2307c",
+      "source.html": "fa8cb8eec06a471e983dd569066741326d97a2c63dc005d33bcb32046bbee3e4",
+      "tables.json": "798a215b62d30b3e3369ce5249cf0de82df5fe1a2c2cc15d0642fe5e04aecb5b"
+    },
+    "title": "第五次国民体质监测公报",
+    "publicationYear": 2022,
+    "extractionScope": "表1—3全部单项均值。一处软连字符符号歧义待核实。",
+    "verificationMethod": "同一整理流程人工对照原表；结构检查；2025成年240格另以OCR定位交叉比较。未进行独立双人复核。"
+  },
+  {
+    "sourceId": "fitness_2020",
+    "url": "https://www.sport.gov.cn/n315/n329/c24335053/content.html",
+    "localPath": "data/raw/fitness_2020",
+    "retrievedOn": "2026-12-05",
+    "images": [
+      {
+        "file": "01.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539170.jpg",
+        "sha256": "7d1934d3ff8b69055e4b6c1cbf5a8064fcfe120e5deebe81c4f4f86afaddb96d"
+      },
+      {
+        "file": "02.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539171.jpg",
+        "sha256": "44bee9d99a24743b2850b7a17be960dcd1e2d95f43fbe80e5e30631a6ded695c"
+      },
+      {
+        "file": "03.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539172.jpg",
+        "sha256": "f5f9ef2ed543079282cac4e4b372cb810638960328281b270f2d86dca7b050f6"
+      },
+      {
+        "file": "04.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539173.jpg",
+        "sha256": "d4da85a1479e6ef386de71fb8a72610bd4d64e46ae73a37a2a40346828ae8a9d"
+      },
+      {
+        "file": "05.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539174.jpg",
+        "sha256": "5be6201c83af4f9e313ff97d5f62980297af384eda7d96a7f2d18612c98940ba"
+      },
+      {
+        "file": "06.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539175.jpg",
+        "sha256": "648a513c0211331c4776a41902afd0a6fbbb1c56fbed7590d39a480439fa5e61"
+      },
+      {
+        "file": "07.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539176.jpg",
+        "sha256": "e9b7f8fc067d57b8c03b153e6c1d75669be3318c9b1d1cbc8128fbe63076b091"
+      },
+      {
+        "file": "08.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539177.jpg",
+        "sha256": "a822e1f89b0dabf97e6fc967a1fe683bfcd787eb478b1b2a1211aaf6e045e523"
+      },
+      {
+        "file": "09.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539178.jpg",
+        "sha256": "e1d71ada396dc517c9d68309339811346e310e6abec8567724711b071cc0a571"
+      },
+      {
+        "file": "10.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539179.jpg",
+        "sha256": "a6871777feac17bac075f621782730d1f780e3beea3c83ff416997e930e3bfc8"
+      },
+      {
+        "file": "11.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539180.jpg",
+        "sha256": "37774bf46fcb25a8af82e86aa89699c5dd7779331105f8b337517a52bd58bc0a"
+      },
+      {
+        "file": "12.jpg",
+        "url": "https://www.sport.gov.cn/n315/n329/c24335053/part/24539181.jpg",
+        "sha256": "8506ca8a4746120b7c6fe25fbc96cc68b3a207adc534956f7fad1cf18dbd90fd"
+      }
+    ],
+    "sha256": {
+      "01.jpg": "7d1934d3ff8b69055e4b6c1cbf5a8064fcfe120e5deebe81c4f4f86afaddb96d",
+      "02.jpg": "44bee9d99a24743b2850b7a17be960dcd1e2d95f43fbe80e5e30631a6ded695c",
+      "03.jpg": "f5f9ef2ed543079282cac4e4b372cb810638960328281b270f2d86dca7b050f6",
+      "04.jpg": "d4da85a1479e6ef386de71fb8a72610bd4d64e46ae73a37a2a40346828ae8a9d",
+      "05.jpg": "5be6201c83af4f9e313ff97d5f62980297af384eda7d96a7f2d18612c98940ba",
+      "06.jpg": "648a513c0211331c4776a41902afd0a6fbbb1c56fbed7590d39a480439fa5e61",
+      "07.jpg": "e9b7f8fc067d57b8c03b153e6c1d75669be3318c9b1d1cbc8128fbe63076b091",
+      "08.jpg": "a822e1f89b0dabf97e6fc967a1fe683bfcd787eb478b1b2a1211aaf6e045e523",
+      "09.jpg": "e1d71ada396dc517c9d68309339811346e310e6abec8567724711b071cc0a571",
+      "10.jpg": "a6871777feac17bac075f621782730d1f780e3beea3c83ff416997e930e3bfc8",
+      "11.jpg": "37774bf46fcb25a8af82e86aa89699c5dd7779331105f8b337517a52bd58bc0a",
+      "12.jpg": "8506ca8a4746120b7c6fe25fbc96cc68b3a207adc534956f7fad1cf18dbd90fd",
+      "source.html": "ab0268c98b0f594c1ef2ea847d3d45fca1340ab32e491b651c93083875ee947a",
+      "tables.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "title": "2020年全民健身活动状况调查公报",
+    "publicationYear": 2022,
+    "extractionScope": "核心历史值沿用2025公报回顾图；本次另直接录入正文的2020城乡两类参与率4条，支持双轮城乡比较。其余辅助指标保留原图。",
+    "verificationMethod": "同一整理流程人工对照原表；结构检查；2025成年240格另以OCR定位交叉比较。未进行独立双人复核。"
+  },
+  {
+    "sourceId": "activity_2018",
+    "url": "https://html.rhhz.net/zhlxbx/20230803.htm",
+    "localPath": "data/raw/activity_2018",
+    "retrievedOn": "2026-12-05",
+    "images": [
+      {
+        "file": "01.jpg",
+        "url": "https://html.rhhz.net/zhlxbx/PIC/zhlxbxzz-44-8-1190-T1.jpg",
+        "sha256": "b993a6318a90d23ddafbf0098a65eb16edecad588eb94730c80950a0a4a147bb"
+      },
+      {
+        "file": "02.jpg",
+        "url": "https://html.rhhz.net/zhlxbx/PIC/zhlxbxzz-44-8-1190-T2.jpg",
+        "sha256": "49a8e7deb1eddf122bb4c57f06fead90d6f7dff1fd4e0064de22d80f74d45ed1"
+      },
+      {
+        "file": "03.jpg",
+        "url": "https://html.rhhz.net/zhlxbx/PIC/zhlxbxzz-44-8-1190-1.jpg",
+        "sha256": "4f64364f355f56d59a57b91a0e81b3cdf5456268ce70678cbeedb4a58bdf9d0e"
+      },
+      {
+        "file": "04.jpg",
+        "url": "https://html.rhhz.net/zhlxbx/PIC/zhlxbxzz-44-8-1190-T3.jpg",
+        "sha256": "500bb65565bda2a67332563cf64c9b78735c4ec49a81554cc6e40708a150cf95"
+      }
+    ],
+    "sha256": {
+      "01.jpg": "b993a6318a90d23ddafbf0098a65eb16edecad588eb94730c80950a0a4a147bb",
+      "02.jpg": "49a8e7deb1eddf122bb4c57f06fead90d6f7dff1fd4e0064de22d80f74d45ed1",
+      "03.jpg": "4f64364f355f56d59a57b91a0e81b3cdf5456268ce70678cbeedb4a58bdf9d0e",
+      "04.jpg": "500bb65565bda2a67332563cf64c9b78735c4ec49a81554cc6e40708a150cf95",
+      "source.html": "fb9150bd102b780ff1eeab01cf342e2cfc28c13846dc22b94106a0dd3e8e7bc4",
+      "tables.json": "beba66615b31f0e6e996ecfe843e83a5eb75c25d4e8be551f5ab200a6dae3a8b"
+    },
+    "title": "2018年中国成年居民身体活动不足流行状况及影响因素分析",
+    "publicationYear": 2023,
+    "extractionScope": "表2全部比例及95%CI，共117条；正文公布的三领域活动等效均值3条。图1分组均值与表1、表3保留原图，未数字化。",
+    "verificationMethod": "同一整理流程人工对照原表；结构检查；2025成年240格另以OCR定位交叉比较。未进行独立双人复核。"
+  },
+  {
+    "sourceId": "guideline_2021",
+    "url": "https://html.rhhz.net/zhlxbx/20220102.htm",
+    "localPath": "data/raw/guideline_2021",
+    "retrievedOn": "2026-12-05",
+    "images": [],
+    "sha256": {
+      "source.html": "e47e44ad687c5063c5bf521a6b802f259caf78fea63f7488db3848b262efa8ed",
+      "tables.json": "8e4a22ce7ab8500d0835a451378694248555048e1e475b940350aebdd9f2a8df"
+    },
+    "title": "中国人群身体活动指南（2021）",
+    "publicationYear": 2022,
+    "extractionScope": "18—64岁成人有氧推荐量及力量天数两条规则。",
+    "verificationMethod": "同一整理流程人工对照原表；结构检查；2025成年240格另以OCR定位交叉比较。未进行独立双人复核。"
+  },
+  {
+    "sourceId": "standard_2023",
+    "url": "https://www.sport.gov.cn/n315/n20001395/c25880704/part/25880716.pdf",
+    "localPath": "data/raw/standard_2023",
+    "retrievedOn": "2026-12-05",
+    "images": [],
+    "sha256": {
+      "page-40.txt": "0c0cfe3357743904d2c951e40322b8c252f86b4e1a13becf310b613fa74eeb3e",
+      "page-41.txt": "32ca64830f77da2488f4863d046019dd989cb9cf4dfbd717a0d0ad52c5a81d2b",
+      "page-42.txt": "dccfd1ef3db850d89d266a1704ec4c0391e8451e0693191e77a3ef025be7d551",
+      "page-43.txt": "8f436dcdf07cbcc8ce675d1921429356efc8dbe495204a80b1cabbdac289f216",
+      "source.pdf": "6327d3a27b581185774480df29df696e273c67508040537fce71765f3cb60d91"
+    },
+    "title": "国民体质测定标准（2023年修订）",
+    "publicationYear": 2023,
+    "extractionScope": "成人表2-5—2-9、2-12—2-13，共484条区间。其余标准保留原PDF。",
+    "verificationMethod": "同一整理流程人工对照原表；结构检查；2025成年240格另以OCR定位交叉比较。未进行独立双人复核。"
+  }
+]

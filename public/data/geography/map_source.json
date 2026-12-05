@@ -1,0 +1,12 @@
+{
+  "provider": "DataV.GeoAtlas",
+  "url": "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json",
+  "landingPage": "https://datav.aliyun.com/portal/school/atlas/area_selector",
+  "retrievedOn": "2026-12-06",
+  "sha256": "99adfeded5223848bbe37a0a12f8023e11ee12161c7800521c27db42fdeac275",
+  "featureCount": 35,
+  "provinceLevelFeatureCount": 34,
+  "boundaryFeatureCount": 1,
+  "statisticalRegionMappingStatus": "pending_source_specific_verification",
+  "initialDisplay": "China administrative base map with statistical region markers"
+}

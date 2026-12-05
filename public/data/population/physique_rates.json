@@ -1,0 +1,564 @@
+[
+  {
+    "id": "physique_pass_rate-2000",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2000",
+    "observationYear": 2000,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 80.3,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_good_rate-2000",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2000",
+    "observationYear": 2000,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 27.9,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_pass_rate-2005",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2005",
+    "observationYear": 2005,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 80.8,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_good_rate-2005",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2005",
+    "observationYear": 2005,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 29.1,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_pass_rate-2010",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2010",
+    "observationYear": 2010,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 82.3,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_good_rate-2010",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2010",
+    "observationYear": 2010,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 28.8,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_pass_rate-2014",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2014",
+    "observationYear": 2014,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 83.1,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_good_rate-2014",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2014",
+    "observationYear": 2014,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 29.0,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_pass_rate-2020",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2020",
+    "observationYear": 2020,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 84.1,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_good_rate-2020",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2020",
+    "observationYear": 2020,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 29.4,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_pass_rate-2025",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 84.9,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_good_rate-2025",
+    "sourceId": "physique_2025",
+    "sourceLocator": "注释[5]",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023_retrospective",
+    "standardVersion": "2023",
+    "group": {
+      "population": "monitored_population",
+      "sex": "all"
+    },
+    "statistic": "rate",
+    "value": 30.9,
+    "unit": "%",
+    "weighting": "published_retrospective_series"
+  },
+  {
+    "id": "physique_pass_rate-2025-population-child",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "population": "child"
+    },
+    "statistic": "rate",
+    "value": 86.7,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-population-child",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "population": "child"
+    },
+    "statistic": "rate",
+    "value": 33.8,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-population-adult",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "population": "adult"
+    },
+    "statistic": "rate",
+    "value": 84.5,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-population-adult",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "population": "adult"
+    },
+    "statistic": "rate",
+    "value": 30.2,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-population-elder",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "population": "elder"
+    },
+    "statistic": "rate",
+    "value": 86.1,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-population-elder",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "population": "elder"
+    },
+    "statistic": "rate",
+    "value": 33.3,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-sex-male",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 84.7,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-sex-male",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "sex": "male"
+    },
+    "statistic": "rate",
+    "value": 31.3,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-sex-female",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 85.2,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-sex-female",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "sex": "female"
+    },
+    "statistic": "rate",
+    "value": 30.6,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-residence-urban",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "residence": "urban"
+    },
+    "statistic": "rate",
+    "value": 86.2,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-residence-urban",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "residence": "urban"
+    },
+    "statistic": "rate",
+    "value": 32.9,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-residence-rural",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "residence": "rural"
+    },
+    "statistic": "rate",
+    "value": 83.3,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-residence-rural",
+    "sourceId": "physique_2025",
+    "sourceLocator": "二（一）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "residence": "rural"
+    },
+    "statistic": "rate",
+    "value": 28.6,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-regionId-east",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（八）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "regionId": "east",
+      "regionSchemeId": "east_central_west"
+    },
+    "statistic": "rate",
+    "value": 89.9,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-regionId-east",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（八）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "regionId": "east",
+      "regionSchemeId": "east_central_west"
+    },
+    "statistic": "rate",
+    "value": 37.0,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-regionId-central",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（八）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "regionId": "central",
+      "regionSchemeId": "east_central_west"
+    },
+    "statistic": "rate",
+    "value": 84.5,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-regionId-central",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（八）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "regionId": "central",
+      "regionSchemeId": "east_central_west"
+    },
+    "statistic": "rate",
+    "value": 29.9,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_pass_rate-2025-regionId-west",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（八）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_pass_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "regionId": "west",
+      "regionSchemeId": "east_central_west"
+    },
+    "statistic": "rate",
+    "value": 81.3,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  },
+  {
+    "id": "physique_good_rate-2025-regionId-west",
+    "sourceId": "physique_2025",
+    "sourceLocator": "四（八）",
+    "surveyRoundId": "2025",
+    "observationYear": 2025,
+    "metricId": "physique_good_rate",
+    "definitionId": "standard_2023",
+    "standardVersion": "2023",
+    "group": {
+      "regionId": "west",
+      "regionSchemeId": "east_central_west"
+    },
+    "statistic": "rate",
+    "value": 27.4,
+    "unit": "%",
+    "weighting": "unweighted_group_rate"
+  }
+]

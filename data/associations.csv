@@ -1,0 +1,17 @@
+﻿id,sourceId,sourceLocator,observationYear,group,behaviorId,outcomeMetricId,exposedLabel,comparisonLabel,estimate,unit,interpretation
+association-1,physique_2025,四（三）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",exercise,physique_pass_rate,参加体育锻炼,不锻炼,4.0,pp,published_group_association
+association-2,physique_2025,四（三）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",exercise,physique_good_rate,参加体育锻炼,不锻炼,5.7,pp,published_group_association
+association-3,physique_2025,四（三）,2025,"{""ageMin"": 60, ""ageMax"": 79, ""sex"": ""all""}",exercise,physique_pass_rate,参加体育锻炼,不锻炼,5.8,pp,published_group_association
+association-4,physique_2025,四（三）,2025,"{""ageMin"": 60, ""ageMax"": 79, ""sex"": ""all""}",exercise,physique_good_rate,参加体育锻炼,不锻炼,8.3,pp,published_group_association
+association-5,physique_2025,四（三）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",strength_training,physique_pass_rate,进行力量练习,不进行力量练习,1.1,pp,published_group_association
+association-6,physique_2025,四（三）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",strength_training,physique_good_rate,进行力量练习,不进行力量练习,5.4,pp,published_group_association
+association-7,physique_2025,四（三）,2025,"{""ageMin"": 60, ""ageMax"": 79, ""sex"": ""all""}",strength_training,physique_pass_rate,进行力量练习,不进行力量练习,1.5,pp,published_group_association
+association-8,physique_2025,四（三）,2025,"{""ageMin"": 60, ""ageMax"": 79, ""sex"": ""all""}",strength_training,physique_good_rate,进行力量练习,不进行力量练习,5.9,pp,published_group_association
+association-9,physique_2025,四（四）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",activity_150,physique_pass_rate,达到公报活动推荐量,未达发布的活动推荐量,3.4,pp,published_group_association
+association-10,physique_2025,四（四）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",activity_150,physique_good_rate,达到公报活动推荐量,未达发布的活动推荐量,5.8,pp,published_group_association
+association-11,physique_2025,四（四）,2025,"{""ageMin"": 60, ""ageMax"": 79, ""sex"": ""all""}",activity_150,physique_pass_rate,达到公报活动推荐量,未达发布的活动推荐量,2.5,pp,published_group_association
+association-12,physique_2025,四（四）,2025,"{""ageMin"": 60, ""ageMax"": 79, ""sex"": ""all""}",activity_150,physique_good_rate,达到公报活动推荐量,未达发布的活动推荐量,3.4,pp,published_group_association
+association-13,physique_2025,四（七）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",regular_exercise,overweight_obesity_rate,经常参加体育锻炼,不锻炼,-1.7,pp,published_group_association
+association-14,physique_2025,四（七）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",regular_exercise,body_fat_pct,经常参加体育锻炼,不锻炼,-1.0,pp,published_group_association
+association-15,physique_2025,四（七）,2025,"{""ageMin"": 20, ""ageMax"": 59, ""sex"": ""all""}",strength_training,body_fat_pct,进行力量练习,无力量练习,-1.4,pp,published_group_association
+association-16,physique_2025,四（七）,2025,"{""ageMin"": 60, ""ageMax"": 79, ""sex"": ""all""}",strength_training,body_fat_pct,进行力量练习,无力量练习,-0.5,pp,published_group_association

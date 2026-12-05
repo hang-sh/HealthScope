@@ -1,0 +1,686 @@
+[
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "height",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "height",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "weight",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "weight",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "waist",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "waist",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "hip",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "hip",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "body_fat_pct",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "body_fat_pct",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "vital_capacity",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "vital_capacity",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "cardiorespiratory_test",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "cardiorespiratory_test",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "grip_strength",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "grip_strength",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "back_strength",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "back_strength",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "vertical_jump",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "vertical_jump",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "pushup_variant",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "pushup_variant",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "situps_1min",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "situps_1min",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "sit_and_reach",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "sit_and_reach",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "single_leg_stand",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "single_leg_stand",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2020,
+    "metricId": "choice_reaction",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "adult",
+    "year": 2025,
+    "metricId": "choice_reaction",
+    "expected": 16,
+    "available": 16,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "height",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "height",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "weight",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "weight",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "sitting_height",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "sitting_height",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "chest",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "chest",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "body_fat_pct",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "body_fat_pct",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "grip_strength",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "grip_strength",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "standing_long_jump",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "standing_long_jump",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "sit_and_reach",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "sit_and_reach",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "obstacle_run_15m",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "obstacle_run_15m",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "continuous_jump",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "continuous_jump",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2020,
+    "metricId": "balance_beam",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "child",
+    "year": 2025,
+    "metricId": "balance_beam",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "height",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "height",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "weight",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "weight",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "waist",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "waist",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "hip",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "hip",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "body_fat_pct",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "body_fat_pct",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "vital_capacity",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "vital_capacity",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "step_2min",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "step_2min",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "grip_strength",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "grip_strength",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "sit_stand_30s",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "sit_stand_30s",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "sit_and_reach",
+    "expected": 8,
+    "available": 7,
+    "missing": 1
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "sit_and_reach",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "single_leg_stand",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "single_leg_stand",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2020,
+    "metricId": "choice_reaction",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  },
+  {
+    "dataset": "physique",
+    "population": "elder",
+    "year": 2025,
+    "metricId": "choice_reaction",
+    "expected": 8,
+    "available": 8,
+    "missing": 0
+  }
+]

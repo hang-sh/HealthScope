@@ -1,0 +1,33 @@
+﻿id,sourceId,sourceLocator,surveyRoundId,observationYear,metricId,definitionId,standardVersion,group,statistic,value,unit,weighting
+physique_pass_rate-2000,physique_2025,注释[5],2000,2000,physique_pass_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,80.3,%,published_retrospective_series
+physique_good_rate-2000,physique_2025,注释[5],2000,2000,physique_good_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,27.9,%,published_retrospective_series
+physique_pass_rate-2005,physique_2025,注释[5],2005,2005,physique_pass_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,80.8,%,published_retrospective_series
+physique_good_rate-2005,physique_2025,注释[5],2005,2005,physique_good_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,29.1,%,published_retrospective_series
+physique_pass_rate-2010,physique_2025,注释[5],2010,2010,physique_pass_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,82.3,%,published_retrospective_series
+physique_good_rate-2010,physique_2025,注释[5],2010,2010,physique_good_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,28.8,%,published_retrospective_series
+physique_pass_rate-2014,physique_2025,注释[5],2014,2014,physique_pass_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,83.1,%,published_retrospective_series
+physique_good_rate-2014,physique_2025,注释[5],2014,2014,physique_good_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,29.0,%,published_retrospective_series
+physique_pass_rate-2020,physique_2025,注释[5],2020,2020,physique_pass_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,84.1,%,published_retrospective_series
+physique_good_rate-2020,physique_2025,注释[5],2020,2020,physique_good_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,29.4,%,published_retrospective_series
+physique_pass_rate-2025,physique_2025,注释[5],2025,2025,physique_pass_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,84.9,%,published_retrospective_series
+physique_good_rate-2025,physique_2025,注释[5],2025,2025,physique_good_rate,standard_2023_retrospective,2023,"{""population"": ""monitored_population"", ""sex"": ""all""}",rate,30.9,%,published_retrospective_series
+physique_pass_rate-2025-population-child,physique_2025,二（一）,2025,2025,physique_pass_rate,standard_2023,2023,"{""population"": ""child""}",rate,86.7,%,unweighted_group_rate
+physique_good_rate-2025-population-child,physique_2025,二（一）,2025,2025,physique_good_rate,standard_2023,2023,"{""population"": ""child""}",rate,33.8,%,unweighted_group_rate
+physique_pass_rate-2025-population-adult,physique_2025,二（一）,2025,2025,physique_pass_rate,standard_2023,2023,"{""population"": ""adult""}",rate,84.5,%,unweighted_group_rate
+physique_good_rate-2025-population-adult,physique_2025,二（一）,2025,2025,physique_good_rate,standard_2023,2023,"{""population"": ""adult""}",rate,30.2,%,unweighted_group_rate
+physique_pass_rate-2025-population-elder,physique_2025,二（一）,2025,2025,physique_pass_rate,standard_2023,2023,"{""population"": ""elder""}",rate,86.1,%,unweighted_group_rate
+physique_good_rate-2025-population-elder,physique_2025,二（一）,2025,2025,physique_good_rate,standard_2023,2023,"{""population"": ""elder""}",rate,33.3,%,unweighted_group_rate
+physique_pass_rate-2025-sex-male,physique_2025,二（一）,2025,2025,physique_pass_rate,standard_2023,2023,"{""sex"": ""male""}",rate,84.7,%,unweighted_group_rate
+physique_good_rate-2025-sex-male,physique_2025,二（一）,2025,2025,physique_good_rate,standard_2023,2023,"{""sex"": ""male""}",rate,31.3,%,unweighted_group_rate
+physique_pass_rate-2025-sex-female,physique_2025,二（一）,2025,2025,physique_pass_rate,standard_2023,2023,"{""sex"": ""female""}",rate,85.2,%,unweighted_group_rate
+physique_good_rate-2025-sex-female,physique_2025,二（一）,2025,2025,physique_good_rate,standard_2023,2023,"{""sex"": ""female""}",rate,30.6,%,unweighted_group_rate
+physique_pass_rate-2025-residence-urban,physique_2025,二（一）,2025,2025,physique_pass_rate,standard_2023,2023,"{""residence"": ""urban""}",rate,86.2,%,unweighted_group_rate
+physique_good_rate-2025-residence-urban,physique_2025,二（一）,2025,2025,physique_good_rate,standard_2023,2023,"{""residence"": ""urban""}",rate,32.9,%,unweighted_group_rate
+physique_pass_rate-2025-residence-rural,physique_2025,二（一）,2025,2025,physique_pass_rate,standard_2023,2023,"{""residence"": ""rural""}",rate,83.3,%,unweighted_group_rate
+physique_good_rate-2025-residence-rural,physique_2025,二（一）,2025,2025,physique_good_rate,standard_2023,2023,"{""residence"": ""rural""}",rate,28.6,%,unweighted_group_rate
+physique_pass_rate-2025-regionId-east,physique_2025,四（八）,2025,2025,physique_pass_rate,standard_2023,2023,"{""regionId"": ""east"", ""regionSchemeId"": ""east_central_west""}",rate,89.9,%,unweighted_group_rate
+physique_good_rate-2025-regionId-east,physique_2025,四（八）,2025,2025,physique_good_rate,standard_2023,2023,"{""regionId"": ""east"", ""regionSchemeId"": ""east_central_west""}",rate,37.0,%,unweighted_group_rate
+physique_pass_rate-2025-regionId-central,physique_2025,四（八）,2025,2025,physique_pass_rate,standard_2023,2023,"{""regionId"": ""central"", ""regionSchemeId"": ""east_central_west""}",rate,84.5,%,unweighted_group_rate
+physique_good_rate-2025-regionId-central,physique_2025,四（八）,2025,2025,physique_good_rate,standard_2023,2023,"{""regionId"": ""central"", ""regionSchemeId"": ""east_central_west""}",rate,29.9,%,unweighted_group_rate
+physique_pass_rate-2025-regionId-west,physique_2025,四（八）,2025,2025,physique_pass_rate,standard_2023,2023,"{""regionId"": ""west"", ""regionSchemeId"": ""east_central_west""}",rate,81.3,%,unweighted_group_rate
+physique_good_rate-2025-regionId-west,physique_2025,四（八）,2025,2025,physique_good_rate,standard_2023,2023,"{""regionId"": ""west"", ""regionSchemeId"": ""east_central_west""}",rate,27.4,%,unweighted_group_rate
