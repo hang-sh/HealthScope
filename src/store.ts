@@ -1,3 +1,4 @@
+import { limitRange } from './metrics';
 import { create } from 'zustand';
 import type { BodyMetric, DateRange, Person, Sex, Topic } from './types';
 
@@ -47,7 +48,7 @@ export const useAnalysis = create<State>((set) => ({
   }),
   clearRegions: () => set({ regionIds: [] }),
   setMultiSelect: () => set((state) => ({ multiSelect: !state.multiSelect })),
-  selectPerson: (person) => set({ personId: person.id, range: person.defaultDateRange, referenceAge: person.ageYears, referenceSex: person.sex }),
+  selectPerson: (person) => set({ personId: person.id, range: limitRange(person.defaultDateRange, person.dateRange), referenceAge: person.ageYears, referenceSex: person.sex }),
   setRange: (range) => set({ range }),
   setReference: (referenceAge, referenceSex) => set({ referenceAge, referenceSex }),
   setBodyMetric: (bodyMetric) => set({ bodyMetric }),

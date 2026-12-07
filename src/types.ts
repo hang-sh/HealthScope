@@ -46,8 +46,9 @@ export interface Person {
   ageYears: number;
   sex: Sex;
   description: string;
+  dateRange: DateRange;
   defaultDateRange: DateRange;
-  isSynthetic: true;
+  isSynthetic: boolean;
 }
 export interface Activity {
   id: string;

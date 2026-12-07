@@ -22,6 +22,10 @@ export function monday(value: string) {
 export function aerobicMinutes(events: Activity[]) {
   return events.reduce((sum, event) => sum + (event.isAerobic && event.intensity !== 'light' ? event.durationMin * (event.intensity === 'vigorous' ? 2 : 1) : 0), 0);
 }
+export function limitRange(range: DateRange, bounds: DateRange): DateRange {
+  const clamp = (day: string) => day < bounds[0] ? bounds[0] : day > bounds[1] ? bounds[1] : day;
+  return [clamp(range[0]), clamp(range[1])];
+}
 export function weeklyMetrics(data: Data, person: Person, range: DateRange): WeeklyMetrics[] {
   const result: WeeklyMetrics[] = [];
   const events = data.personal.activities.filter((event) => event.individualId === person.id);
