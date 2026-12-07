@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from 'react';
-import { geoArea, geoMercator, geoPath, interpolateRgb, line, scaleLinear } from 'd3';
-import type { MultiLineString, Position } from 'geojson';
+import { geoArea, geoConicEqualArea, geoMercator, geoPath, interpolateRgb, line, scaleLinear } from 'd3';
+import type { MultiLineString, MultiPoint, Position } from 'geojson';
 import { BookOpen, MapPin, MousePointer2, X } from 'lucide-react';
 import type { Data, PopulationRecord, Topic } from '../types';
 import { number, sexLabel } from '../metrics';
@@ -14,28 +14,20 @@ const REGION_NAMES: Record<string, string> = {
 };
 const THREE_NAMES: Record<string, string> = { east: '东部', central: '中部', west: '西部' };
 
-const SEVEN_ANCHORS: Record<string, [number, number]> = {
-  north: [115, 41], northeast: [128, 46], east: [120, 31],
-  central: [111.5, 31.5], south: [112, 23.4], southwest: [101, 28], northwest: [91, 40],
+// Direct cartographic label coordinates in 320x256 China Albers viewBox (mainland fitted to [8,8]..[312,232])
+const ALBERS_SEVEN_LABELS: Record<string, { pos: [number, number]; tickFrom?: [number, number] }> = {
+  northwest: { pos: [101, 102] },
+  southwest: { pos: [148, 177] },
+  north: { pos: [216, 94] },
+  northeast: { pos: [272, 58] },
+  central: { pos: [204, 162] },
+  east: { pos: [268, 148], tickFrom: [247, 155] },
+  south: { pos: [208, 212] },
 };
-const THREE_ANCHORS: Record<string, [number, number]> = {
-  east: [119.5, 31.5], central: [111.5, 34.5], west: [96, 34],
-};
-
-// All perimeter callout anchors stay outside mainland province bounds ([92..408, 7..315] in 500x325 viewBox)
-const SEVEN_LABELS: Record<string, [number, number]> = {
-  northwest: [66, 96],
-  southwest: [70, 224],
-  north: [256, 26],
-  northeast: [434, 56],
-  east: [434, 142],
-  central: [434, 206],
-  south: [364, 288],
-};
-const THREE_LABELS: Record<string, [number, number]> = {
-  west: [68, 152],
-  central: [256, 28],
-  east: [434, 162],
+const ALBERS_THREE_LABELS: Record<string, { pos: [number, number]; tickFrom?: [number, number] }> = {
+  west: { pos: [118, 136] },
+  central: { pos: [208, 144] },
+  east: { pos: [264, 152], tickFrom: [245, 153] },
 };
 
 // Mainland 31 provinces adcode -> 7-region and east-central-west mappings.
@@ -74,9 +66,9 @@ const TOPICS: { id: Topic; label: string }[] = [
 ];
 
 const CONTEXT: Record<Topic, { source: string; shortMeta: string; population: string; date: string }> = {
-  fitness: { source: 'fitness_2025', shortMeta: '2025 · 7岁+ · 七大区', population: '7岁及以上 · 七大区', date: '2025轮次 · 2024年度资料' },
-  activity: { source: 'activity_2018', shortMeta: '2018 · 18岁+ · 七大区', population: '18岁及以上 · 七大区', date: '2018年调查' },
-  physique: { source: 'physique_2025', shortMeta: '2025 · 监测总体 · 三分区', population: '监测总体 · 东中西三分区', date: '2025年监测' },
+  fitness: { source: 'fitness_2025', shortMeta: '2025·7岁+', population: '7岁及以上 · 七大区', date: '2025轮次 · 2024年度资料' },
+  activity: { source: 'activity_2018', shortMeta: '2018·18岁+', population: '18岁及以上 · 七大区', date: '2018年调查' },
+  physique: { source: 'physique_2025', shortMeta: '2025·总体', population: '监测总体 · 东中西三分区', date: '2025年监测' },
 };
 
 const TOPIC_THEME: Record<Topic, {
@@ -107,8 +99,8 @@ const TOPIC_THEME: Record<Topic, {
 
 const DIR_UP_COLOR = '#c85a32';
 const DIR_DOWN_COLOR = '#4d738a';
-const MAP_WIDTH = 500;
-const MAP_HEIGHT = 325;
+const MAP_WIDTH = 320;
+const MAP_HEIGHT = 256;
 
 function useContainerSize<T extends HTMLElement>(fallbackWidth = 380, fallbackHeight = 120) {
   const ref = useRef<T>(null);
@@ -195,6 +187,8 @@ export function ContextTrend({ data }: { data: Data }) {
   const [fitnessMetric, setFitnessMetric] = useState('regular_exercise');
   const [physiqueMetric, setPhysiqueMetric] = useState('physique_pass_rate');
   const [timeTip, setTimeTip] = useState<ChartTip | null>(null);
+  const [hoveredRes, setHoveredRes] = useState<string | null>(null);
+  const [hoveredYear, setHoveredYear] = useState<string | null>(null);
 
   const arrowUpId = useId();
   const arrowDownId = useId();
@@ -271,12 +265,13 @@ export function ContextTrend({ data }: { data: Data }) {
     rec2025?.value,
   ].filter((value): value is number => value != null);
   const [dumbbellLo, dumbbellHi] = nicePercentDomain(dumbbellValues, 3, 15);
-  const dumbbellLeft = 42;
-  const dumbbellRight = compactWidth ? chartW - 46 : chartW - 64;
+  const dumbbellLeft = 40;
+  const dumbbellRight = compactWidth ? chartW - 46 : chartW - 62;
   const dumbbellX = scaleLinear().domain([dumbbellLo, dumbbellHi]).range([dumbbellLeft, dumbbellRight]);
 
   const [histLo, histHi] = nicePercentDomain(historic.map((record) => record.value), 3, 15);
-  const yearX = scaleLinear().domain([mode === 'physique' ? 2000 : 2015, 2025]).range([40, chartW - 22]);
+  const yearRightPad = compactWidth ? 26 : 56;
+  const yearX = scaleLinear().domain([mode === 'physique' ? 2000 : 2015, 2025]).range([38, chartW - yearRightPad]);
   const percentY = scaleLinear().domain([histLo, histHi]).range([chartH - 22, 20]);
   const yTicks = niceEvenTicks(histLo, histHi);
 
@@ -292,11 +287,25 @@ export function ContextTrend({ data }: { data: Data }) {
   const oldGap = residence[0].old?.value != null && residence[1].old?.value != null ? residence[0].old.value - residence[1].old.value : null;
   const currentGap = residence[0].current?.value != null && residence[1].current?.value != null ? residence[0].current.value - residence[1].current.value : null;
   const gapDelta = oldGap != null && currentGap != null ? currentGap - oldGap : null;
+  const gapMaxScale = Math.max(oldGap ?? 0, currentGap ?? 0, 1);
 
   function showTimeTip(target: EventTarget, x: number, y: number) {
     const id = target instanceof Element ? target.closest('[data-point-id]')?.getAttribute('data-point-id') : null;
     const record = [...data.fitness, ...data.physiqueRates].find((item) => item.id === id);
-    if (!record || record.value == null) { setTimeTip(null); return; }
+    if (!record || record.value == null) {
+      setTimeTip(null);
+      setHoveredRes(null);
+      setHoveredYear(null);
+      return;
+    }
+    if (mode === 'residence' && record.group.residence) {
+      setHoveredRes(record.group.residence);
+      setHoveredYear(null);
+    } else {
+      setHoveredYear(record.surveyRoundId);
+      setHoveredRes(null);
+    }
+
     const label = record.group.residence === 'urban' ? '城镇' : record.group.residence === 'rural' ? '乡村' : '全国';
     const pair = residence.find((item) => item.key === record.group.residence);
     const change = pair?.old?.value != null && pair.current?.value != null ? pair.current.value - pair.old.value : null;
@@ -322,6 +331,11 @@ export function ContextTrend({ data }: { data: Data }) {
     });
   }
 
+  const clearTimeHover = () => {
+    setTimeTip(null);
+    setHoveredRes(null);
+    setHoveredYear(null);
+  };
   const timePointer = (event: PointerEvent<SVGSVGElement>) => showTimeTip(event.target, event.clientX, event.clientY);
   const timeFocus = (event: FocusEvent<SVGSVGElement>) => {
     const rect = event.target.getBoundingClientRect();
@@ -373,7 +387,7 @@ export function ContextTrend({ data }: { data: Data }) {
       <div className="region-trend-controls">
         <div className="segmented" aria-label="时间分析主题">
           {([['residence', '城乡两期'], ['fitness', '运动参与'], ['physique', '体质历轮']] as const).map(([key, label]) => (
-            <button key={key} aria-pressed={mode === key} onClick={() => setMode(key)}>{label}</button>
+            <button key={key} aria-pressed={mode === key} onClick={() => { clearTimeHover(); setMode(key); }}>{label}</button>
           ))}
         </div>
         <div className="region-trend-legend">
@@ -404,9 +418,9 @@ export function ContextTrend({ data }: { data: Data }) {
             height={chartH}
             viewBox={`0 0 ${chartW} ${chartH}`}
             onPointerMove={timePointer}
-            onPointerLeave={() => setTimeTip(null)}
+            onPointerLeave={clearTimeHover}
             onFocus={timeFocus}
-            onBlur={() => setTimeTip(null)}
+            onBlur={clearTimeHover}
             role="group"
             aria-label="城乡两期锻炼比例哑铃图，标注2020与2025轮次及百分点变化"
           >
@@ -432,7 +446,7 @@ export function ContextTrend({ data }: { data: Data }) {
                   y1="14"
                   y2={chartH - 16}
                   stroke="#8e7c6d"
-                  strokeWidth="1.15"
+                  strokeWidth="1.1"
                   strokeDasharray="3 3"
                   opacity="0.65"
                 />
@@ -452,9 +466,10 @@ export function ContextTrend({ data }: { data: Data }) {
               const xOld = old != null ? dumbbellX(old) : null;
               const xNew = current != null ? dumbbellX(current) : null;
               const shorten = xOld != null && xNew != null && Math.abs(xNew - xOld) > 9 ? (xNew > xOld ? -5.5 : 5.5) : 0;
+              const dimmed = hoveredRes != null && hoveredRes !== item.key;
 
               return (
-                <g key={item.key}>
+                <g key={item.key} style={{ opacity: dimmed ? 0.42 : 1, transition: 'opacity 150ms ease' }}>
                   <text x="4" y={cy + 3.5} className="region-dumbbell-label">{item.label}</text>
                   {xOld != null && xNew != null && (
                     <line
@@ -511,25 +526,47 @@ export function ContextTrend({ data }: { data: Data }) {
             height={chartH}
             viewBox={`0 0 ${chartW} ${chartH}`}
             onPointerMove={timePointer}
-            onPointerLeave={() => setTimeTip(null)}
+            onPointerLeave={clearTimeHover}
             onFocus={timeFocus}
-            onBlur={() => setTimeTip(null)}
+            onBlur={clearTimeHover}
             role="group"
             aria-label={mode === 'physique' ? '全国体质六轮历史趋势，按2023修订标准回溯' : '全国运动参与三个调查轮次点估计'}
           >
             {yTicks.map((tick) => (
               <g key={tick}>
-                <line x1="36" x2={chartW - 14} y1={percentY(tick)} y2={percentY(tick)} stroke="#eee4d8" strokeDasharray="3 4" />
-                <text x="32" y={percentY(tick) + 3.5} textAnchor="end">{tick}%</text>
+                <line x1="34" x2={chartW - yearRightPad + 6} y1={percentY(tick)} y2={percentY(tick)} stroke="#eee4d8" strokeDasharray="3 4" />
+                <text x="30" y={percentY(tick) + 3.5} textAnchor="end">{tick}%</text>
               </g>
             ))}
+
+            {mode === 'physique' && firstHist && (
+              <line
+                x1={yearX(Number(firstHist.surveyRoundId))}
+                x2={yearX(2025)}
+                y1={percentY(firstHist.value)}
+                y2={percentY(firstHist.value)}
+                stroke="#bfa991"
+                strokeWidth="1"
+                strokeDasharray="2 3"
+                opacity="0.7"
+              />
+            )}
+
             {mode === 'physique' ? (
               <path d={historicPath(historic) ?? ''} fill="none" stroke={trendColor} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             ) : (
               <>
                 <g aria-hidden="true">
-                  <line x1={yearX(2017.5)} x2={yearX(2017.5)} y1="14" y2={chartH - 18} stroke="#dfd2c3" strokeDasharray="2 3" />
-                  <text x={yearX(2017.5)} y="11" textAnchor="middle" className="region-axis-origin-note">口径变化</text>
+                  <rect
+                    x={yearX(2016.9)}
+                    y="16"
+                    width={Math.max(12, yearX(2018.4) - yearX(2016.9))}
+                    height={Math.max(20, chartH - 38)}
+                    rx="3"
+                    fill="#f3ebe0"
+                    opacity="0.7"
+                  />
+                  <text x={yearX(2017.65)} y="12" textAnchor="middle" className="region-axis-origin-note">口径变化</text>
                 </g>
                 {rec2020 && rec2025 && (
                   <line
@@ -540,8 +577,23 @@ export function ContextTrend({ data }: { data: Data }) {
                 )}
               </>
             )}
+
+            {hoveredYear && (
+              <line
+                x1={yearX(Number(hoveredYear))}
+                x2={yearX(Number(hoveredYear))}
+                y1="16"
+                y2={chartH - 18}
+                stroke={trendColor}
+                strokeWidth="1"
+                strokeDasharray="2 2"
+                opacity="0.55"
+              />
+            )}
+
             {historic.map((record) => {
               const is2015 = mode === 'fitness' && record.surveyRoundId === '2015';
+              const isHover = hoveredYear === record.surveyRoundId;
               const cx = yearX(Number(record.surveyRoundId));
               const cy = percentY(record.value);
               return (
@@ -549,10 +601,10 @@ export function ContextTrend({ data }: { data: Data }) {
                   <circle
                     cx={cx}
                     cy={cy}
-                    r={is2015 ? 4 : 4.6}
+                    r={isHover ? 6 : is2015 ? 4 : 4.6}
                     fill={is2015 ? 'var(--paper)' : trendColor}
                     stroke={is2015 ? '#9e886f' : 'var(--paper)'}
-                    strokeWidth={is2015 ? 1.8 : 1.6}
+                    strokeWidth={isHover ? 2.2 : is2015 ? 1.8 : 1.6}
                     role="img"
                     tabIndex={0}
                     aria-label={`${record.surveyRoundId}轮次${number(record.value)}%`}
@@ -566,6 +618,17 @@ export function ContextTrend({ data }: { data: Data }) {
                 </g>
               );
             })}
+
+            {!compactWidth && histDelta && rec2025 && (
+              <text
+                x={yearX(2025) + 9}
+                y={percentY(rec2025.value) + 3.5}
+                className="region-end-delta"
+                fill={trendColor}
+              >
+                {formatSignedPp(histDelta.diff)}
+              </text>
+            )}
           </svg>
         )}
       </div>
@@ -573,7 +636,13 @@ export function ContextTrend({ data }: { data: Data }) {
       {mode === 'residence' && (
         <div className="region-gap-summary">
           <span>城乡差距</span>
-          <strong>{oldGap == null ? '—' : number(oldGap)} → {currentGap == null ? '—' : number(currentGap)} 个百分点</strong>
+          <strong>{oldGap == null ? '—' : number(oldGap)} → {currentGap == null ? '—' : number(currentGap)} pp</strong>
+          {oldGap != null && currentGap != null && (
+            <span className="region-gap-bars" aria-hidden="true" title={`2020年 ${number(oldGap)} pp → 2025年 ${number(currentGap)} pp`}>
+              <i className="is-old" style={{ width: `${Math.round((oldGap / gapMaxScale) * 28)}px` }} />
+              <i className={gapDelta != null && gapDelta < 0 ? 'is-down' : 'is-up'} style={{ width: `${Math.round((currentGap / gapMaxScale) * 28)}px` }} />
+            </span>
+          )}
           {gapDelta != null && (
             <span className={`region-gap-delta ${gapDelta >= 0 ? 'is-up' : 'is-down'}`}>
               {gapDelta >= 0 ? `+${number(gapDelta)} pp 扩大` : `−${number(Math.abs(gapDelta))} pp 缩小`}
@@ -597,7 +666,10 @@ export default function RegionPanel({ data }: { data: Data }) {
   const [view, setView] = useState<'map' | 'ranking' | 'gap'>('map');
   const [tip, setTip] = useState<ChartTip | null>(null);
 
+  const mainClipId = useId();
+  const scsClipId = useId();
   const panelRef = useRef<HTMLElement>(null);
+  const [railWrapRef, railSize] = useContainerSize<HTMLDivElement>(148, 210);
   const [rankWrapRef, rankSize] = useContainerSize<HTMLDivElement>(380, 190);
   const [structWrapRef, structSize] = useContainerSize<HTMLDivElement>(380, 166);
 
@@ -605,12 +677,30 @@ export default function RegionPanel({ data }: { data: Data }) {
     () => ({ ...data.geography, features: data.geography.features.map(orientFeature) }),
     [data.geography],
   );
-  const projection = useMemo(
-    () => geoMercator().fitExtent([[10, 7], [MAP_WIDTH - 10, MAP_HEIGHT - 8]], geography),
-    [geography],
-  );
+
+  // China Albers Equal-Area Conic fitted tightly to mainland provinces (excluding 100000_JD & 460000 southern reefs)
+  const projection = useMemo(() => {
+    const mainlandNoHainan = geography.features.filter(
+      (feature) => String(feature.properties.adcode) !== '100000_JD' && String(feature.properties.adcode) !== '460000',
+    );
+    return geoConicEqualArea()
+      .parallels([25, 47])
+      .rotate([-105, 0])
+      .fitExtent([[8, 8], [MAP_WIDTH - 8, MAP_HEIGHT - 24]], { type: 'FeatureCollection', features: mainlandNoHainan });
+  }, [geography]);
   const path = useMemo(() => geoPath(projection), [projection]);
 
+  // South China Sea inset projection in bottom-right frame (x: 264..316, y: 184..252)
+  const scsPath = useMemo(() => {
+    const scsBox: MultiPoint = {
+      type: 'MultiPoint',
+      coordinates: [[105.5, 3.2], [123.5, 3.2], [123.5, 25.0], [105.5, 25.0]],
+    };
+    const scsProj = geoMercator().fitExtent([[266, 186], [314, 240]], scsBox);
+    return geoPath(scsProj);
+  }, []);
+
+  // Shared-edge hashing across adjacent provinces belonging to different macro-regions
   const regionBorder = useMemo(() => {
     const owners = new Map<string, Set<string>>();
     const segments = new Map<string, [Position, Position]>();
@@ -705,8 +795,7 @@ export default function RegionPanel({ data }: { data: Data }) {
     [records],
   );
 
-  const anchors = state.topic === 'physique' ? THREE_ANCHORS : SEVEN_ANCHORS;
-  const labels = state.topic === 'physique' ? THREE_LABELS : SEVEN_LABELS;
+  const labelCoords = state.topic === 'physique' ? ALBERS_THREE_LABELS : ALBERS_SEVEN_LABELS;
   const regionName = (id: string) => (state.topic === 'physique' ? (THREE_NAMES[id] ?? id) : (REGION_NAMES[id] ?? id));
 
   const sorted = useMemo(
@@ -735,7 +824,7 @@ export default function RegionPanel({ data }: { data: Data }) {
     : null;
 
   const participation = useMemo(
-    () => Object.keys(SEVEN_ANCHORS).flatMap((id) => {
+    () => Object.keys(ALBERS_SEVEN_LABELS).flatMap((id) => {
       const pair = data.fitness.filter(
         (record) => record.surveyRoundId === '2025'
           && record.group.regionId === id
@@ -766,6 +855,13 @@ export default function RegionPanel({ data }: { data: Data }) {
     [data.fitness],
   );
 
+  const nationalGap2025 = nationalWeekly2025 != null && nationalRegular2025 != null
+    ? nationalWeekly2025 - nationalRegular2025
+    : null;
+  const gapValues = participation.map((item) => item.gap);
+  const gapMin = gapValues.length ? Math.min(...gapValues) : 0;
+  const gapMax = gapValues.length ? Math.max(...gapValues) : 0;
+
   const structW = Math.max(240, structSize.width);
   const structH = Math.max(120, structSize.height);
   const [structLo, structHi] = nicePercentDomain(
@@ -795,17 +891,18 @@ export default function RegionPanel({ data }: { data: Data }) {
   const rankBottomPad = 18;
   const rankRowStep = Math.min(27, Math.max(17, (rankH - rankTopPad - rankBottomPad) / Math.max(1, sorted.length)));
 
+  // Linked side rail geometry inside default 联览 view
+  const railW = Math.max(116, railSize.width);
+  const railH = Math.max(120, railSize.height);
+  const railLeft = 32;
+  const railRight = railW - 38;
+  const railX = scaleLinear().domain([rankLo, rankHi]).range([railLeft, railRight]);
+  const railRowStep = Math.min(28, Math.max(17, (railH - 18) / Math.max(1, sorted.length)));
+
   const hasCiOverlap = state.topic === 'activity' && sorted.some((record, index) => {
     const next = sorted[index + 1];
     return Boolean(record.ci95 && next?.ci95 && record.ci95[0] <= next.ci95[1]);
   });
-
-  const nationalGap2025 = nationalWeekly2025 != null && nationalRegular2025 != null
-    ? nationalWeekly2025 - nationalRegular2025
-    : null;
-  const gapValues = participation.map((item) => item.gap);
-  const gapMin = gapValues.length ? Math.min(...gapValues) : 0;
-  const gapMax = gapValues.length ? Math.max(...gapValues) : 0;
 
   function clearHover() {
     setHovered(null);
@@ -883,20 +980,20 @@ export default function RegionPanel({ data }: { data: Data }) {
   const insightSpread = insightTop?.value != null && insightBottom?.value != null ? insightTop.value - insightBottom.value : null;
   const defaultInsight = insightTop?.value != null && insightBottom?.value != null && insightTop !== insightBottom
     ? `${regionName(insightTop.group.regionId!)}最高 ${number(insightTop.value)}% · ${regionName(insightBottom.group.regionId!)}最低 ${number(insightBottom.value)}%${insightSpread != null ? ` · 极差 ${number(insightSpread)} pp` : ''}${hasCiOverlap ? ' · CI多有重叠' : ''}`
-    : '点击省份或标签选大区';
+    : '点击省份、标签或右侧排序联动选区';
 
   const footerNote = view === 'gap'
     ? `各区差距稳定在 ${number(gapMin)}–${number(gapMax)} pp · 非个人流失率${structLo > 0 ? ' · 横轴未从0起' : ''}`
     : view === 'ranking'
       ? `${rankLo > 0 ? '横轴未从0起 · ' : ''}${hasCiOverlap ? 'CI重叠处名次不作显著区分 · ' : ''}${state.topic === 'physique' ? '三分区样本原始率（全国为加权参照）' : '点击列表项可多选对比'}`
       : state.topic === 'physique'
-        ? '三分区样本原始率 · 大陆31省 · 点击选分区'
-        : '七大区 · 粗线为大区界 · 大陆31省';
+        ? 'Albers等面积投影 · 三分区样本原始率 · 大陆31省'
+        : 'Albers等面积投影 · 七大区统计 · 粗线为大区界';
   const footerNoteTitle = view === 'gap'
     ? '同源、同人群的两类比例差；各区差距稳定在 28.6–32.3 个百分点，不表示个人流失率。'
     : state.topic === 'physique'
-      ? '三分区为样本原始计算率（全国总体为人口加权率），底图保留港澳台轮廓但不纳入本次统计。'
-      : '七大区统计，粗线为大区边界，浅线为省界；点击任意省份可选中所属大区。';
+      ? '中国标准 Albers 等面积投影；三分区为样本原始计算率（全国总体为人口加权率），底图保留港澳台与南海诸岛轮廓。'
+      : '中国标准 Albers 等面积投影；七大区统计，粗线为大区边界，浅线为省界；点击任意省份或右侧排序行均可选中所属大区。';
 
   const probeRecord = probe?.id ? recordByRegion.get(probe.id) ?? null : null;
   const probePair = probe?.id ? participation.find((item) => item.id === probe.id) ?? null : null;
@@ -904,11 +1001,11 @@ export default function RegionPanel({ data }: { data: Data }) {
   return (
     <section id="regions" ref={panelRef} className="panel region-map-panel" aria-labelledby="region-map-title" style={panelStyle}>
       <div className="panel-heading">
-        <h2 id="region-map-title"><MapPin size={17} />地区观察</h2>
+        <h2 id="region-map-title"><MapPin size={16} />地区观察</h2>
         <div className="region-header-actions">
           <div className="segmented region-display-tabs" aria-label="地区呈现方式">
-            <button aria-pressed={view === 'map'} onClick={() => { clearHover(); setView('map'); }}>地图</button>
-            <button aria-pressed={view === 'ranking'} onClick={() => { clearHover(); setView('ranking'); }}>排名</button>
+            <button aria-pressed={view === 'map'} onClick={() => { clearHover(); setView('map'); }}>联览</button>
+            <button aria-pressed={view === 'ranking'} onClick={() => { clearHover(); setView('ranking'); }}>排行</button>
             {state.topic === 'fitness' && <button aria-pressed={view === 'gap'} onClick={() => { clearHover(); setView('gap'); }}>结构</button>}
           </div>
           <button className="source-button" aria-label="查看地区观察数据来源" onClick={() => state.showSources([context.source])}>
@@ -917,37 +1014,41 @@ export default function RegionPanel({ data }: { data: Data }) {
         </div>
       </div>
 
-      <div className="segmented region-topic-tabs" aria-label="地区数据主题">
-        {TOPICS.map((topic) => (
-          <button
-            key={topic.id}
-            aria-pressed={state.topic === topic.id}
-            onClick={() => {
-              clearHover();
-              if (topic.id !== 'fitness' && view === 'gap') setView('map');
-              state.setTopic(topic.id);
-            }}
-          >
-            {topic.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="region-subbar">
-        <div className="region-inline-pills" role="group" aria-label={state.topic === 'activity' ? '地区统计性别' : '地区指标'}>
-          {state.topic === 'activity'
-            ? (['all', 'female', 'male'] as const).map((sex) => (
-              <button key={sex} type="button" aria-pressed={state.regionSex === sex} onClick={() => state.setRegionSex(sex)}>
-                {sex === 'all' ? '全部性别' : sex === 'female' ? '女性' : '男性'}
-              </button>
-            ))
-            : METRIC_OPTIONS[state.topic].map((option) => (
-              <button key={option.id} type="button" aria-pressed={state.regionMetric === option.id} onClick={() => state.setRegionMetric(option.id)}>
-                {option.label}
-              </button>
-            ))}
+      <div className="region-nav-bar">
+        <div className="region-topic-strip" role="tablist" aria-label="地区数据主题">
+          {TOPICS.map((topic) => (
+            <button
+              key={topic.id}
+              type="button"
+              role="tab"
+              aria-selected={state.topic === topic.id}
+              onClick={() => {
+                clearHover();
+                if (topic.id !== 'fitness' && view === 'gap') setView('map');
+                state.setTopic(topic.id);
+              }}
+            >
+              {topic.label}
+            </button>
+          ))}
         </div>
-        <span className="region-context-badge">{context.shortMeta}</span>
+
+        <div className="region-nav-right">
+          <div className="region-inline-pills" role="group" aria-label={state.topic === 'activity' ? '地区统计性别' : '地区指标'}>
+            {state.topic === 'activity'
+              ? (['all', 'female', 'male'] as const).map((sex) => (
+                <button key={sex} type="button" aria-pressed={state.regionSex === sex} onClick={() => state.setRegionSex(sex)}>
+                  {sex === 'all' ? '全部' : sex === 'female' ? '女' : '男'}
+                </button>
+              ))
+              : METRIC_OPTIONS[state.topic].map((option) => (
+                <button key={option.id} type="button" aria-pressed={state.regionMetric === option.id} onClick={() => state.setRegionMetric(option.id)}>
+                  {option.label}
+                </button>
+              ))}
+          </div>
+          <span className="region-context-badge">{context.shortMeta}</span>
+        </div>
       </div>
 
       {view === 'gap' && (
@@ -964,8 +1065,8 @@ export default function RegionPanel({ data }: { data: Data }) {
               height={structH}
               viewBox={`0 0 ${structW} ${structH}`}
               role="group"
-              aria-label="各大区每周参与和经常锻炼比例配对图，按两者差距排序"
-              onPointerLeave={() => { setTip(null); setHovered(null); }}
+              aria-label="各大区每周参与和经常锻炼比例配对图，按每周参与比例降序"
+              onPointerLeave={clearHover}
             >
               {structureX.ticks(5).map((tick) => (
                 <g key={tick}>
@@ -1045,7 +1146,7 @@ export default function RegionPanel({ data }: { data: Data }) {
               viewBox={`0 0 ${rankW} ${rankH}`}
               role="group"
               aria-label={state.topic === 'activity' ? '各大区身体活动不足率及95%置信区间误差棒图' : '各大区比例点图排名'}
-              onPointerLeave={() => { setHovered(null); setTip(null); }}
+              onPointerLeave={clearHover}
             >
               {rankX.ticks(4).map((tick) => (
                 <g key={tick}>
@@ -1147,142 +1248,268 @@ export default function RegionPanel({ data }: { data: Data }) {
         </div>
       )}
 
-      <div className="region-map-space" hidden={view !== 'map'}>
-        <div className="region-map-wrap">
-          <svg className="region-china-map" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label="中国行政区底图，按大区着色并支持点击省份选择大区">
-            {geography.features.map((feature, index) => {
-              const adcode = String(feature.properties.adcode ?? '');
-              if (adcode === '100000_JD') {
-                return (
+      <div className="region-split-stage" hidden={view !== 'map'}>
+        <div className="region-map-space">
+          <div className="region-map-wrap">
+            <svg className="region-china-map" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label="中国Albers等面积投影行政区地图，按大区着色并附南海诸岛小窗">
+              <defs>
+                <clipPath id={mainClipId}>
+                  <rect x="0" y="0" width={MAP_WIDTH} height={MAP_HEIGHT} />
+                </clipPath>
+                <clipPath id={scsClipId}>
+                  <rect x="265" y="185" width="50" height="58" rx="3" />
+                </clipPath>
+              </defs>
+
+              <g clipPath={`url(#${mainClipId})`}>
+                {geography.features.map((feature, index) => {
+                  const adcode = String(feature.properties.adcode ?? '');
+                  if (adcode === '100000_JD') return null;
+
+                  const regionId = getProvinceRegionId(adcode, state.topic);
+                  const record = regionId ? recordByRegion.get(regionId) : undefined;
+                  const provinceName = feature.properties.name || '行政区';
+
+                  if (!regionId || !record || record.value == null) {
+                    return (
+                      <path
+                        key={`${adcode}-${index}`}
+                        d={path(feature) ?? ''}
+                        className="region-province is-unmapped"
+                        fill="#ede7dd"
+                        stroke="#d2c6b7"
+                        strokeWidth="0.55"
+                        strokeLinejoin="round"
+                        onPointerMove={(event) => showUnmappedTip(provinceName, event.clientX, event.clientY)}
+                        onPointerLeave={clearHover}
+                      />
+                    );
+                  }
+
+                  const active = state.regionIds.includes(regionId);
+                  const isHover = hovered === regionId;
+                  const dimmed = hasSelection && !active && !isHover;
+
+                  return (
+                    <path
+                      key={`${adcode}-${index}`}
+                      d={path(feature) ?? ''}
+                      className={`region-province${active ? ' is-selected' : ''}${isHover ? ' is-hovered' : ''}`}
+                      fill={fill(record.value)}
+                      fillOpacity={dimmed ? 0.32 : isHover || active ? 1 : 0.92}
+                      stroke={active ? theme.emphasis : isHover ? theme.solid : '#fffdf9'}
+                      strokeOpacity={active || isHover ? 1 : 0.72}
+                      strokeWidth={active ? 1.05 : isHover ? 0.9 : 0.45}
+                      strokeLinejoin="round"
+                      onClick={(event) => state.toggleRegion(regionId, event.shiftKey || event.ctrlKey || event.metaKey)}
+                      onPointerMove={(event) => showRegionTip(record, event.clientX, event.clientY, provinceName)}
+                      onPointerLeave={clearHover}
+                    />
+                  );
+                })}
+
+                {regionBorder && (
                   <path
-                    key={`jd-${index}`}
-                    d={path(feature) ?? ''}
+                    d={regionBorder}
                     fill="none"
-                    stroke="#bfa991"
-                    strokeWidth="0.9"
+                    stroke="#5e4736"
+                    strokeWidth="1.15"
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                    opacity="0.76"
                     pointerEvents="none"
                   />
-                );
-              }
-              const regionId = getProvinceRegionId(adcode, state.topic);
-              const record = regionId ? recordByRegion.get(regionId) : undefined;
-              const provinceName = feature.properties.name || '行政区';
+                )}
+              </g>
 
-              if (!regionId || !record || record.value == null) {
-                return (
-                  <path
-                    key={`${adcode}-${index}`}
-                    d={path(feature) ?? ''}
-                    className="region-province is-unmapped"
-                    fill="#eee8df"
-                    stroke="#d2c6b7"
-                    strokeWidth="0.6"
-                    strokeLinejoin="round"
-                    onPointerMove={(event) => showUnmappedTip(provinceName, event.clientX, event.clientY)}
-                    onPointerLeave={clearHover}
-                  />
-                );
-              }
-
-              const active = state.regionIds.includes(regionId);
-              const isHover = hovered === regionId;
-              const dimmed = hasSelection && !active && !isHover;
-
-              return (
-                <path
-                  key={`${adcode}-${index}`}
-                  d={path(feature) ?? ''}
-                  className={`region-province${active ? ' is-selected' : ''}${isHover ? ' is-hovered' : ''}`}
-                  fill={fill(record.value)}
-                  fillOpacity={dimmed ? 0.34 : isHover || active ? 1 : 0.9}
-                  stroke={active ? theme.emphasis : isHover ? theme.solid : '#fffbf4'}
-                  strokeOpacity={active || isHover ? 1 : 0.72}
-                  strokeWidth={active ? 1.05 : isHover ? 0.85 : 0.45}
-                  strokeLinejoin="round"
-                  onClick={(event) => state.toggleRegion(regionId, event.shiftKey || event.ctrlKey || event.metaKey)}
-                  onPointerMove={(event) => showRegionTip(record, event.clientX, event.clientY, provinceName)}
-                  onPointerLeave={clearHover}
-                />
-              );
-            })}
-
-            {regionBorder && (
-              <path
-                d={regionBorder}
-                fill="none"
-                stroke="#6d5643"
-                strokeWidth="1.25"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                opacity="0.72"
-                pointerEvents="none"
-              />
-            )}
-
-            {records.map((record) => {
-              const id = record.group.regionId!;
-              const anchor = anchors[id] && projection(anchors[id]);
-              const label = labels[id];
-              const active = state.regionIds.includes(id);
-              const isHover = hovered === id;
-              const dimmed = hasSelection && !active && !isHover;
-              return anchor && label ? (
-                <g key={`leader-${id}`} aria-hidden="true" style={{ opacity: dimmed ? 0.25 : 0.92 }}>
-                  <line
-                    x1={anchor[0]}
-                    y1={anchor[1]}
-                    x2={label[0]}
-                    y2={label[1]}
-                    stroke={active || isHover ? theme.emphasis : '#8d7560'}
-                    strokeWidth={active || isHover ? '1.3' : '0.85'}
-                    strokeDasharray={active || isHover ? undefined : '2.5 2'}
-                  />
-                  <circle cx={anchor[0]} cy={anchor[1]} r={active || isHover ? '3' : '2.2'} fill={active || isHover ? theme.emphasis : '#fffdf9'} stroke={theme.emphasis} strokeWidth="1.2" />
+              {/* South China Sea cartographic inset */}
+              <g className="region-scs-inset" pointerEvents="none">
+                <rect x="264" y="184" width="52" height="68" rx="4" fill="#fbf7f0" stroke="#d9cbb9" strokeWidth="0.85" />
+                <g clipPath={`url(#${scsClipId})`}>
+                  {geography.features.map((feature, index) => {
+                    const adcode = String(feature.properties.adcode ?? '');
+                    if (adcode === '100000_JD') {
+                      return (
+                        <path
+                          key={`scs-jd-${index}`}
+                          d={scsPath(feature) ?? ''}
+                          fill="none"
+                          stroke="#9b836c"
+                          strokeWidth="0.85"
+                        />
+                      );
+                    }
+                    const regionId = getProvinceRegionId(adcode, state.topic);
+                    const record = regionId ? recordByRegion.get(regionId) : undefined;
+                    const insetFill = regionId && record?.value != null ? fill(record.value) : '#ebe3d7';
+                    return (
+                      <path
+                        key={`scs-${adcode}-${index}`}
+                        d={scsPath(feature) ?? ''}
+                        fill={insetFill}
+                        fillOpacity="0.82"
+                        stroke="#fffdf9"
+                        strokeWidth="0.4"
+                      />
+                    );
+                  })}
                 </g>
-              ) : null;
-            })}
-          </svg>
+                <text x="290" y="248.5" textAnchor="middle" className="region-scs-title">南海诸岛</text>
+              </g>
 
-          {records.map((record) => {
-            const id = record.group.regionId!;
-            const coordinates = anchors[id];
-            if (!coordinates || record.value == null) return null;
-            const position = labels[id] ?? projection(coordinates);
-            if (!position) return null;
-            const active = state.regionIds.includes(id);
-            const isHover = hovered === id;
-            const dimmed = hasSelection && !active && !isHover;
-            const swatch = fill(record.value);
+              {/* Direct typographic SVG halo labels */}
+              {records.map((record) => {
+                const id = record.group.regionId!;
+                const spec = labelCoords[id];
+                if (!spec || record.value == null) return null;
+                const [lx, ly] = spec.pos;
+                const active = state.regionIds.includes(id);
+                const isHover = hovered === id;
+                const dimmed = (hasSelection || hovered != null) && !active && !isHover;
 
-            return (
-              <button
-                key={record.id}
-                className={`region-map-marker${active ? ' is-selected' : ''}${isHover ? ' is-hovered' : ''}${dimmed ? ' is-dimmed' : ''}`}
-                style={{
-                  left: `${(position[0] / MAP_WIDTH) * 100}%`,
-                  top: `${(position[1] / MAP_HEIGHT) * 100}%`,
-                  borderColor: active ? theme.emphasis : isHover ? theme.solid : undefined,
-                }}
-                aria-pressed={active}
-                aria-label={`${regionName(id)}，${number(record.value)}%，点击选择地区`}
-                onClick={(event) => state.toggleRegion(id, event.shiftKey || event.ctrlKey || event.metaKey)}
-                onPointerMove={(event) => showRegionTip(record, event.clientX, event.clientY)}
-                onPointerLeave={clearHover}
-                onFocus={(event) => {
-                  const rect = event.currentTarget.getBoundingClientRect();
-                  showRegionTip(record, rect.left, rect.bottom);
-                }}
-                onBlur={clearHover}
-              >
-                <span className="region-marker-head">
-                  <i style={{ backgroundColor: swatch }} />
-                  {regionName(id)}
-                </span>
-                <strong>{number(record.value)}<small>%</small></strong>
-              </button>
-            );
-          })}
+                return (
+                  <g
+                    key={record.id}
+                    className={`region-map-label${active ? ' is-selected' : ''}${isHover ? ' is-hovered' : ''}${dimmed ? ' is-dimmed' : ''}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={active}
+                    aria-label={`${regionName(id)}，${number(record.value)}%，点击选择地区`}
+                    onClick={(event) => state.toggleRegion(id, event.shiftKey || event.ctrlKey || event.metaKey)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        state.toggleRegion(id, event.shiftKey);
+                      }
+                    }}
+                    onPointerMove={(event) => showRegionTip(record, event.clientX, event.clientY)}
+                    onPointerLeave={clearHover}
+                    onFocus={(event) => {
+                      const rect = event.currentTarget.getBoundingClientRect();
+                      showRegionTip(record, rect.left, rect.bottom);
+                    }}
+                    onBlur={clearHover}
+                  >
+                    {spec.tickFrom && (
+                      <line
+                        x1={spec.tickFrom[0]}
+                        y1={spec.tickFrom[1]}
+                        x2={lx - 11}
+                        y2={ly + 1}
+                        stroke={active || isHover ? theme.emphasis : '#8d7560'}
+                        strokeWidth="0.8"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <rect x={lx - 18} y={ly - 12} width="36" height="24" rx="6" fill="transparent" />
+                    <text x={lx} y={ly - 1.5} textAnchor="middle" className="region-svg-label-name">
+                      {regionName(id)}
+                    </text>
+                    <text
+                      x={lx}
+                      y={ly + 9.5}
+                      textAnchor="middle"
+                      className="region-svg-label-val"
+                      fill={active || isHover ? theme.emphasis : '#3e3027'}
+                    >
+                      {number(record.value)}%
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
         </div>
+
+        {/* Linked live micro-ranking rail */}
+        <aside className="region-side-rail" aria-label="大区实时排序对照">
+          <div className="region-rail-head">
+            <span>{state.topic === 'activity' ? '排序·95%CI' : '大区排序'}</span>
+            {nationalRecord?.value != null && (
+              <em>{natComparable ? `全国 ${number(nationalRecord.value)}%` : `加权 ${number(nationalRecord.value)}%`}</em>
+            )}
+          </div>
+          <div ref={railWrapRef} className="region-rail-svg-wrap">
+            <svg
+              className="region-rail-svg"
+              width={railW}
+              height={railH}
+              viewBox={`0 0 ${railW} ${railH}`}
+              role="group"
+              aria-label="右侧联动大区排序轨"
+              onPointerLeave={clearHover}
+            >
+              {nationalRecord?.value != null && (
+                <line
+                  x1={railX(nationalRecord.value)}
+                  x2={railX(nationalRecord.value)}
+                  y1="4"
+                  y2={railH - 12}
+                  stroke={natComparable ? theme.solid : '#8e7c6d'}
+                  strokeWidth="1.1"
+                  strokeDasharray="2.5 2.5"
+                  opacity="0.7"
+                />
+              )}
+
+              {sorted.map((record, index) => {
+                const id = record.group.regionId!;
+                const val = record.value!;
+                const cy = 6 + railRowStep * (index + 0.5);
+                const active = state.regionIds.includes(id);
+                const isHover = hovered === id;
+                const dimmed = hasSelection && !active && !isHover;
+                const dotColor = fill(val);
+
+                return (
+                  <g
+                    key={`rail-${record.id}`}
+                    className={`region-rail-row${active ? ' is-selected' : ''}${isHover ? ' is-hovered' : ''}`}
+                    style={{ opacity: dimmed ? 0.42 : 1 }}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={active}
+                    aria-label={`${regionName(id)} ${number(val)}%`}
+                    onClick={(event) => state.toggleRegion(id, event.shiftKey || event.ctrlKey || event.metaKey)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        state.toggleRegion(id, event.shiftKey);
+                      }
+                    }}
+                    onPointerMove={(event) => showRegionTip(record, event.clientX, event.clientY)}
+                    onPointerLeave={clearHover}
+                    onFocus={(event) => {
+                      const rect = event.currentTarget.getBoundingClientRect();
+                      showRegionTip(record, rect.left, rect.bottom);
+                    }}
+                    onBlur={clearHover}
+                  >
+                    <rect className="region-row-bg" x="0" y={cy - railRowStep * 0.44} width={railW} height={railRowStep * 0.88} rx="5" />
+                    <text x="3" y={cy + 3.5} className="region-rail-name">{regionName(id)}</text>
+                    <line x1={railLeft} x2={railRight} y1={cy} y2={cy} stroke="#efe6da" strokeWidth="1" />
+                    {state.topic === 'activity' && record.ci95 && (
+                      <line
+                        x1={railX(record.ci95[0])}
+                        x2={railX(record.ci95[1])}
+                        y1={cy}
+                        y2={cy}
+                        stroke={theme.emphasis}
+                        strokeWidth="1.4"
+                        opacity="0.72"
+                      />
+                    )}
+                    <circle cx={railX(val)} cy={cy} r="3.8" fill={dotColor} stroke="#fffdf9" strokeWidth="1.2" />
+                    <text x={railW - 2} y={cy + 3.5} textAnchor="end" className="region-rail-val">{number(val)}%</text>
+                  </g>
+                );
+              })}
+
+              <text x={railLeft} y={railH - 1} textAnchor="start" className="region-rail-tick">{rankLo}%</text>
+              <text x={railRight} y={railH - 1} textAnchor="end" className="region-rail-tick">{rankHi}%</text>
+            </svg>
+          </div>
+        </aside>
       </div>
 
       <div className="region-map-meta">
