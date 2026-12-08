@@ -10,8 +10,6 @@ interface State {
   multiSelect: boolean;
   personId: string;
   range: DateRange;
-  referenceAge: number;
-  referenceSex: Sex;
   bodyMetric: BodyMetric;
   measurementMode: 'recent' | 'within';
   sourceIds: string[];
@@ -23,7 +21,6 @@ interface State {
   setMultiSelect: () => void;
   selectPerson: (person: Person) => void;
   setRange: (range: DateRange) => void;
-  setReference: (age: number, sex: Sex) => void;
   setBodyMetric: (metric: BodyMetric) => void;
   setMeasurementMode: (mode: 'recent' | 'within') => void;
   showSources: (ids: string[]) => void;
@@ -33,7 +30,7 @@ export const useAnalysis = create<State>((set) => ({
   topic: 'fitness', regionMetric: 'regular_exercise',
   regionSex: 'all', regionIds: [], multiSelect: false,
   personId: 'synthetic-a', range: ['2026-09-07', '2026-09-13'],
-  referenceAge: 22, referenceSex: 'female', bodyMetric: 'vital_capacity', measurementMode: 'recent', sourceIds: [],
+  bodyMetric: 'vital_capacity', measurementMode: 'recent', sourceIds: [],
   setTopic: (topic) => set((state) => ({
     topic,
     regionMetric: { fitness: 'regular_exercise', activity: 'insufficient_activity', physique: 'physique_pass_rate' }[topic],
@@ -48,9 +45,8 @@ export const useAnalysis = create<State>((set) => ({
   }),
   clearRegions: () => set({ regionIds: [] }),
   setMultiSelect: () => set((state) => ({ multiSelect: !state.multiSelect })),
-  selectPerson: (person) => set({ personId: person.id, range: limitRange(person.defaultDateRange, person.dateRange), referenceAge: person.ageYears, referenceSex: person.sex }),
+  selectPerson: (person) => set({ personId: person.id, range: limitRange(person.defaultDateRange, person.dateRange) }),
   setRange: (range) => set({ range }),
-  setReference: (referenceAge, referenceSex) => set({ referenceAge, referenceSex }),
   setBodyMetric: (bodyMetric) => set({ bodyMetric }),
   setMeasurementMode: (measurementMode) => set({ measurementMode }),
   showSources: (sourceIds) => set({ sourceIds }),

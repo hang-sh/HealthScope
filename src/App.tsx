@@ -113,7 +113,7 @@ export default function App() {
           <div className="workspace-grid" key={viewRevision} data-active-panel={activePanel}>
             <RegionPanel data={data} />
             <ContextTrend data={data} />
-            <div id="physique" className="workspace-column physique-column">{person.isSynthetic ? <BodyPanel data={data} person={person} /> : <section className="panel"><header className="panel-heading"><h2>体质对照</h2></header><p className="chart-note">当前 CSV 仅包含活动记录，暂无个人体测数据。</p></section>}</div>
+            <div id="physique" className="workspace-column physique-column"><BodyPanel data={data} person={person} /></div>
             <div id="individual" className="workspace-column individual-column"><IndividualPanel key={person.id} data={data} person={person} onImport={importActivities} /></div>
           </div>
         )}
