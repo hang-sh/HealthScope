@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { extent, scaleLinear } from 'd3';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Info } from 'lucide-react';
 import { useAnalysis } from '../store';
-import { ageBand, bodyMetrics, inRange, number, physicalSnapshot, sexLabel, shortDate } from '../metrics';
+import { ageBand, bodyMetrics, inRange, number, physicalSnapshot, sexLabel } from '../metrics';
 import { ChartTooltip, type ChartTip } from './ChartTooltip';
 import type { BodyMetric, Data, Measurement, Person } from '../types';
 import PersonalComparison from './PersonalComparison';
@@ -78,6 +78,45 @@ function ComparisonAxis({ data, cell, measurement }: { data: Data; cell: ChangeC
 
 }
 
+type MeasurementMode = 'recent' | 'within';
+const measurementDate = (date: string) => `${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
+
+function MeasurementSelection({ date, recentDate, rangeEnd, outsideRange, mode, person, onChange }: {
+  date?: string;
+  recentDate?: string;
+  rangeEnd: string;
+  outsideRange: boolean;
+  mode: MeasurementMode;
+  person: Person;
+  onChange: (mode: MeasurementMode) => void;
+}) {
+  const [showDetails, setShowDetails] = useState(false);
+  const dateDescription = date ? `使用${measurementDate(date)}记录，${outsideRange ? '选区外沿用' : '位于当前选区内'}` : '暂无体测记录';
+  return <div className="body-measurement-selection">
+    <div className="body-measurement-setting">
+      <label htmlFor="body-measurement-policy">体测</label>
+      <select id="body-measurement-policy" aria-label="体测取值" value={mode} onChange={(event) => onChange(event.target.value === 'within' ? 'within' : 'recent')}>
+        <option value="recent">沿用最近一次</option>
+        <option value="within">仅用选区内</option>
+      </select>
+      <div className="body-measurement-feedback" role="status" title={dateDescription}>
+        {date ? <><strong>{measurementDate(date)}</strong>{outsideRange && <span className="body-measurement-outside">选区外</span>}</> : <span>无记录</span>}
+      </div>
+      <button type="button" className="body-measurement-info" aria-label="体测取值说明" title="取值与参照说明" aria-expanded={showDetails} aria-controls="body-measurement-details" onClick={() => setShowDetails((open) => !open)}><Info size={15} aria-hidden="true" /></button>
+    </div>
+    {!date && <div className="body-measurement-empty">
+      <span>{mode === 'within' ? '选区内无体测' : `截至${measurementDate(rangeEnd)}无体测`}</span>
+      {mode === 'within' && recentDate && <button type="button" className="body-recover" onClick={() => onChange('recent')}>沿用{measurementDate(recentDate)}体测</button>}
+    </div>}
+    <div className="body-measurement-details" id="body-measurement-details" hidden={!showDetails}>
+      <p><strong>沿用最近一次：</strong>取截至{measurementDate(rangeEnd)}的最近体测。</p>
+      <p><strong>仅用选区内：</strong>只取右栏所选日期内的体测，没有记录时显示缺失。</p>
+      <p>{dateDescription}。</p>
+      <p>{person.label} · {person.ageYears}岁{sexLabel(person.sex)}；群体参照为2025年全国{ageBand(person.ageYears)}–{ageBand(person.ageYears) + 4}岁{sexLabel(person.sex)}，评分依据为2023年标准单项分。</p>
+    </div>
+  </div>;
+}
+
 export default function BodyPanel({ data, person }: { data: Data; person: Person }) {
   const state = useAnalysis();
   const [view, setView] = useState<'population' | 'reference'>('population');
@@ -100,8 +139,13 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
   const actualCaseGroup = selectedAge === caseAge && referenceSex === person.sex;
   const selectedSample = actualCaseGroup ? snapshot.find((record) => record.metricId === state.bodyMetric) : undefined;
   const snapshotDate = snapshot[0]?.date;
-  const measuredOutsideRange = snapshotDate && !inRange(snapshotDate, state.range);
+  const measuredOutsideRange = Boolean(snapshotDate && !inRange(snapshotDate, state.range));
+  const recentDate = physicalSnapshot(data, person, state.range, 'recent')[0]?.date;
   const bmi = snapshot.find((record) => record.metricId === 'bmi');
+  const measurementSelection = person.isSynthetic ? <MeasurementSelection
+    date={snapshotDate} recentDate={recentDate} rangeEnd={state.range[1]} outsideRange={measuredOutsideRange}
+    mode={state.measurementMode} person={person} onChange={(mode) => { state.setMeasurementMode(mode); setTip(null); }}
+  /> : null;
 
   function chooseCell(cell: ChangeCell) {
     state.setBodyMetric(cell.metric);
@@ -137,7 +181,7 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
         { label: '模拟本人', value: sample ? `${number(sample.value)} ${unit}` : actualCaseGroup ? '所选时段无体测' : '与当前年龄或性别不匹配' },
         { label: '2023标准单项分', value: sample?.score !== undefined ? `${sample.score} 分` : '—' },
       ],
-      note: sample ? `${sample.date}检测，评分按案例实际${person.ageYears}岁${sexLabel(person.sex)}。各行使用自己的原始单位。` : !actualCaseGroup ? '各行使用自己的原始单位；选择“恢复案例匹配”可恢复本人所在群体。' : state.measurementMode === 'within' ? '所选区间内无体测；可切换“最近体测”保留截至区间结束的最近一次检测。' : `截至${state.range[1]}无个人体测记录。`,
+      note: sample ? `${sample.date}检测，评分按案例实际${person.ageYears}岁${sexLabel(person.sex)}。各行使用自己的原始单位。` : !actualCaseGroup ? '各行使用自己的原始单位；选择“恢复案例匹配”可恢复本人所在群体。' : state.measurementMode === 'within' ? '所选区间内无体测；可选择“沿用最近体测”，使用截至区间结束的最近一次检测。' : `截至${state.range[1]}无个人体测记录。`,
     });
   }
 
@@ -182,10 +226,11 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
     </>}
     {populationView ? <div className="body-three-comparison">
       <div className="body-comparison-heading"><h3>三项体质对照</h3><span>{adultAges.includes(selectedAge) ? `全国${selectedAge}–${selectedAge + 4}岁${sexLabel(referenceSex)}` : '全国参考仅覆盖20–59岁'}</span></div>
-      <div className="body-comparison-context">
-        <span>{manualReference ? '手动参考' : '案例匹配'} · {person.ageYears}岁{sexLabel(person.sex)}{!person.isSynthetic ? ' · 暂无个人体测' : actualCaseGroup ? ' · 2023标准单项分' : ' · 与参考组不同'}</span>
+      {(manualReference || !person.isSynthetic) && <div className="body-comparison-context">
+        <span>{manualReference ? '手动参照' : '仅含活动记录'}</span>
         {manualReference && <button type="button" className="body-follow-case" onClick={() => { setManualReference(null); setTip(null); }}>恢复案例匹配</button>}
-      </div>
+      </div>}
+      {person.isSynthetic && (actualCaseGroup ? measurementSelection : <p className="body-measurement-unmatched">参照组与案例不同，未展示本人。</p>)}
       <div className="body-matrix-finding" aria-live="polite">
         <strong>{meta.label}</strong>
         {selectedCell?.difference != null && <> · 两轮变化 {signed(selectedCell.difference)}{differenceUnit(state.bodyMetric)}{selectedCell.relative !== null && `（相对 ${signed(selectedCell.relative)}%）`}</>}
@@ -213,14 +258,7 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
           </button>;
         })}
       </div>
-    </div> : person.isSynthetic ? <PersonalComparison data={data} person={person} snapshot={snapshot} onTip={setTip} /> : <p className="chart-note">当前 CSV 仅包含活动记录，暂无个人体测数据。</p>}
-    {person.isSynthetic && <div className="body-measurement-source">
-      <div className="segmented body-measurement-mode" aria-label="体测日期选择方式">
-        <button type="button" aria-pressed={state.measurementMode === 'recent'} onClick={() => state.setMeasurementMode('recent')}>最近体测</button>
-        <button type="button" aria-pressed={state.measurementMode === 'within'} onClick={() => state.setMeasurementMode('within')}>区间内</button>
-      </div>
-      {snapshotDate ? <span>{shortDate(snapshotDate)} 检测{measuredOutsideRange ? ' · 区间外' : ''}</span> : <button type="button" className="body-recover" onClick={() => state.setMeasurementMode('recent')}>恢复最近体测</button>}
-    </div>}
+    </div> : person.isSynthetic ? <PersonalComparison data={data} person={person} snapshot={snapshot} onTip={setTip} measurementSelection={measurementSelection} /> : <p className="chart-note">当前 CSV 仅包含活动记录，暂无个人体测数据。</p>}
     {!populationView && person.isSynthetic && <div className="body-bottom-note">
       {bmi ? <span className="physique-bmi">BMI <strong>{number(bmi.value, 2)}</strong><small>单项{bmi.score}分</small></span> : <span className="physique-bmi">BMI 暂无检测</span>}
       <span className="body-score-context">2023单项分 · {person.ageYears}岁{sexLabel(person.sex)}</span>

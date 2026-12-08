@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { extent, scaleLinear } from 'd3';
 import { useAnalysis } from '../store';
 import { addDays, ageBand, bodyMetrics, monday, number, personalRules, sexLabel, shortDate, limitRange } from '../metrics';
@@ -95,7 +95,7 @@ function MeasurementHistory({ data, person, metric, mean, selectedDate, onTip }:
   </section>;
 }
 
-export default function PersonalComparison({ data, person, snapshot, onTip }: { data: Data; person: Person; snapshot: Measurement[]; onTip: (tip: ChartTip | null) => void }) {
+export default function PersonalComparison({ data, person, snapshot, onTip, measurementSelection }: { data: Data; person: Person; snapshot: Measurement[]; onTip: (tip: ChartTip | null) => void; measurementSelection: ReactNode }) {
   const metric = useAnalysis((state) => state.bodyMetric);
   const setMetric = useAnalysis((state) => state.setBodyMetric);
   const meta = bodyMetrics[metric];
@@ -105,7 +105,8 @@ export default function PersonalComparison({ data, person, snapshot, onTip }: { 
   const rules = personalRules(data, person, metric);
   const matchedRule = rules.find((rule) => rule.ruleId === selected.measurement?.standardRuleId);
   return <div className="personal-body-content">
-    <p className="personal-body-context">{person.label} · {person.ageYears}岁{sexLabel(person.sex)}<span>全国{age}–{age + 4}岁{sexLabel(person.sex)} · 2025</span></p>
+    <p className="personal-body-context">{person.label} · {person.ageYears}岁{sexLabel(person.sex)}<span title={`2025年全国${age}–${age + 4}岁${sexLabel(person.sex)}均值`}>全国同组参照</span></p>
+    {measurementSelection}
     <section className="personal-body-overview" aria-label="三项个人测值概览">
       <div className="personal-body-table-head"><span>指标 / 单位</span><span>本人</span><span>2025均值</span><span>差值</span><span>分</span></div>
       {rows.map((row) => {
