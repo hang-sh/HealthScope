@@ -23,11 +23,12 @@ interface ChangeCell {
 function changeMatrix(data: Data, sex: Person['sex']): ChangeCell[] {
   return metricKeys.flatMap((metric) => adultAges.map((age) => {
     const findValue = (year: string) => data.physique.find((record) => record.metricId === metric
-      && record.surveyRoundId === year && record.group.sex === sex && record.group.ageMin === age)?.value ?? null;
+      && record.surveyRoundId === year && record.group.sex === sex && record.group.ageMin === age && record.group.ageMax === age + 4
+      && !record.group.regionId && !record.group.residence)?.value ?? null;
     const before = findValue('2020');
     const after = findValue('2025');
     const difference = before !== null && after !== null ? after - before : null;
-    return { age, metric, before, after, difference, relative: difference !== null && before !== 0 ? difference / before! * 100 : null };
+    return { age, metric, before, after, difference, relative: difference !== null && before !== null && before !== 0 ? difference / before * 100 : null };
   }));
 }
 
@@ -83,29 +84,36 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
   const [tip, setTip] = useState<ChartTip | null>(null);
   const populationView = view === 'population';
   const meta = bodyMetrics[state.bodyMetric];
-  const selectedAge = ageBand(state.referenceAge);
-  const cells = changeMatrix(data, state.referenceSex);
+  const [manualReference, setManualReference] = useState<{ age: number; sex: Person['sex'] } | null>(null);
+  const caseAge = ageBand(person.ageYears);
+  const { age: selectedAge, sex: referenceSex } = manualReference ?? { age: caseAge, sex: person.sex };
+  const otherSex = referenceSex === 'female' ? 'male' : 'female';
+  const cells = changeMatrix(data, referenceSex);
   const selectedCell = cells.find((cell) => cell.age === selectedAge && cell.metric === state.bodyMetric);
+  const otherCell = changeMatrix(data, otherSex).find((cell) => cell.age === selectedAge && cell.metric === state.bodyMetric);
+  const latestMean = selectedCell?.after;
   const largest = cells.reduce<ChangeCell | null>((result, cell) => cell.relative !== null
     && (result?.relative === null || result === null || Math.abs(cell.relative) > Math.abs(result.relative)) ? cell : result, null);
   const maximumChange = Math.ceil(Math.max(1, ...(['female', 'male'] as const).flatMap((sex) => changeMatrix(data, sex).map((cell) => Math.abs(cell.relative ?? 0)))));
   const changeColor = scaleLinear<string>().domain([-maximumChange, 0, maximumChange]).range(['#ddb2c1', '#fbf4e9', '#eea06a']);
   const snapshot = physicalSnapshot(data, person, state.range, state.measurementMode);
-  const actualCaseGroup = selectedAge === ageBand(person.ageYears) && state.referenceSex === person.sex;
+  const actualCaseGroup = selectedAge === caseAge && referenceSex === person.sex;
+  const selectedSample = actualCaseGroup ? snapshot.find((record) => record.metricId === state.bodyMetric) : undefined;
   const snapshotDate = snapshot[0]?.date;
   const measuredOutsideRange = snapshotDate && !inRange(snapshotDate, state.range);
   const bmi = snapshot.find((record) => record.metricId === 'bmi');
 
   function chooseCell(cell: ChangeCell) {
     state.setBodyMetric(cell.metric);
-    state.setReference(cell.age + 2, state.referenceSex);
+    setManualReference({ age: cell.age, sex: referenceSex });
+    setTip(null);
   }
 
   function showCellTip(cell: ChangeCell, x: number, y: number) {
     const unit = bodyMetrics[cell.metric].unit;
     setTip({
       x, y,
-      title: `${cell.age}–${cell.age + 4}岁${sexLabel(state.referenceSex)} · ${bodyMetrics[cell.metric].label}`,
+      title: `${cell.age}–${cell.age + 4}岁${sexLabel(referenceSex)} · ${bodyMetrics[cell.metric].label}`,
       rows: [
         { label: '2020均值', value: cell.before !== null ? `${number(cell.before)} ${unit}` : '未发布' },
         { label: '2025均值', value: cell.after !== null ? `${number(cell.after)} ${unit}` : '未发布' },
@@ -121,7 +129,7 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
     const unit = bodyMetrics[cell.metric].unit;
     setTip({
       x, y,
-      title: `${cell.age}–${cell.age + 4}岁${sexLabel(state.referenceSex)} · ${bodyMetrics[cell.metric].label}`,
+      title: `${cell.age}–${cell.age + 4}岁${sexLabel(referenceSex)} · ${bodyMetrics[cell.metric].label}`,
       rows: [
         { label: '2020群体均值', value: cell.before !== null ? `${number(cell.before)} ${unit}` : '未发布' },
         { label: '2025群体均值', value: cell.after !== null ? `${number(cell.after)} ${unit}` : '未发布' },
@@ -129,7 +137,7 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
         { label: '模拟本人', value: sample ? `${number(sample.value)} ${unit}` : actualCaseGroup ? '所选时段无体测' : '与当前年龄或性别不匹配' },
         { label: '2023标准单项分', value: sample?.score !== undefined ? `${sample.score} 分` : '—' },
       ],
-      note: sample ? `${sample.date}检测，评分按案例实际${person.ageYears}岁${sexLabel(person.sex)}。各行使用自己的原始单位。` : !actualCaseGroup ? '各行使用自己的原始单位；选择“匹配案例”可恢复本人所在群体。' : state.measurementMode === 'within' ? '所选区间内无体测；可切换“最近体测”保留截至区间结束的最近一次检测。' : `截至${state.range[1]}无个人体测记录。`,
+      note: sample ? `${sample.date}检测，评分按案例实际${person.ageYears}岁${sexLabel(person.sex)}。各行使用自己的原始单位。` : !actualCaseGroup ? '各行使用自己的原始单位；选择“恢复案例匹配”可恢复本人所在群体。' : state.measurementMode === 'within' ? '所选区间内无体测；可切换“最近体测”保留截至区间结束的最近一次检测。' : `截至${state.range[1]}无个人体测记录。`,
     });
   }
 
@@ -145,12 +153,12 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
     {populationView && <>
       <div className="body-matrix-controls">
         <div className="segmented body-sex-tabs" aria-label="群体性别">
-          {(['female', 'male'] as const).map((sex) => <button key={sex} type="button" aria-pressed={state.referenceSex === sex} onClick={() => { state.setReference(state.referenceAge, sex); setTip(null); }}>{sexLabel(sex)}</button>)}
+          {(['female', 'male'] as const).map((sex) => <button key={sex} type="button" aria-pressed={referenceSex === sex} onClick={() => { if (sex !== referenceSex) setManualReference({ age: selectedAge, sex }); setTip(null); }}>{sexLabel(sex)}</button>)}
         </div>
         <span className="body-matrix-period">2020 → 2025</span>
         <button className="body-largest" type="button" disabled={!largest} onClick={() => { if (largest) chooseCell(largest); }} title="定位当前性别24个单元中绝对相对变化最大的单元">最大变化</button>
       </div>
-      <div className="body-change-matrix" role="group" aria-label={`全国${sexLabel(state.referenceSex)}2020至2025均值相对变化百分比矩阵`}>
+      <div className="body-change-matrix" role="group" aria-label={`全国${sexLabel(referenceSex)}2020至2025均值相对变化百分比矩阵`}>
         <span className="body-matrix-unit">相对%</span>
         {adultAges.map((age) => <span key={`age-${age}`} className="body-matrix-age" title={`${age}–${age + 4}岁`}>{age}</span>)}
         {metricKeys.map((metric) => <div className="body-matrix-row" key={metric}>
@@ -158,9 +166,9 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
           {cells.filter((cell) => cell.metric === metric).map((cell) => <button
             className="body-matrix-cell" key={`${metric}-${cell.age}`} type="button"
             aria-pressed={state.bodyMetric === metric && selectedAge === cell.age}
-            aria-label={`${cell.age}至${cell.age + 4}岁${sexLabel(state.referenceSex)}${bodyMetrics[metric].label}，2020均值${cell.before}，2025均值${cell.after}，相对变化${cell.relative !== null ? signed(cell.relative) + '%' : '数据缺失'}，选择查看对照`}
+            aria-label={`${cell.age}至${cell.age + 4}岁${sexLabel(referenceSex)}${bodyMetrics[metric].label}，2020均值${cell.before ?? '缺失'}，2025均值${cell.after ?? '缺失'}，相对变化${cell.relative !== null ? signed(cell.relative) + '%' : '数据缺失'}，选择查看对照`}
             style={{ backgroundColor: cell.relative !== null ? changeColor(cell.relative) : '#f1ece5' }}
-            disabled={cell.relative === null} onClick={() => chooseCell(cell)}
+            disabled={cell.before === null && cell.after === null} onClick={() => chooseCell(cell)}
             onPointerEnter={(event) => showCellTip(cell, event.clientX, event.clientY)}
             onPointerMove={(event) => showCellTip(cell, event.clientX, event.clientY)}
             onPointerLeave={() => setTip(null)} onBlur={() => setTip(null)}
@@ -169,24 +177,29 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
           </button>)}
         </div>)}
       </div>
-      <div className="body-change-legend"><span><i className="body-change-negative" />下降</span><span><i className="body-change-positive" />上升</span><span>色阶 ±{maximumChange}% · 均值升降</span></div>
-      <p className="body-matrix-finding" aria-live="polite">{selectedCell?.difference !== null && selectedCell?.difference !== undefined ? <>{selectedAge}–{selectedAge + 4}岁{meta.label} <strong>{signed(selectedCell.difference)}{differenceUnit(state.bodyMetric)}</strong>（{signed(selectedCell.relative ?? 0)}%）</> : '选择一个单元查看群体变化'}</p>
-      <p className="body-matrix-caveat">每5岁一组 · 均值变化，不是同一人随龄变化</p>
+      <div className="body-change-legend"><span><i className="body-change-negative" />下降</span><span><i className="body-change-positive" />上升</span><span>色阶 ±{maximumChange}%</span></div>
+      <p className="body-matrix-caveat">每5岁一组 · 两轮调查群体均值</p>
     </>}
     {populationView ? <div className="body-three-comparison">
-      <div className="body-comparison-heading"><h3>三项体质对照</h3><span>全国{selectedAge}–{selectedAge + 4}岁{sexLabel(state.referenceSex)}</span></div>
+      <div className="body-comparison-heading"><h3>三项体质对照</h3><span>{adultAges.includes(selectedAge) ? `全国${selectedAge}–${selectedAge + 4}岁${sexLabel(referenceSex)}` : '全国参考仅覆盖20–59岁'}</span></div>
       <div className="body-comparison-context">
-        <span>{actualCaseGroup ? `案例${person.ageYears}岁${sexLabel(person.sex)} · 2023标准单项分` : `案例${person.ageYears}岁${sexLabel(person.sex)}，未加入当前群体`}</span>
-        {!actualCaseGroup && <button type="button" className="body-follow-case" onClick={() => state.setReference(person.ageYears, person.sex)}>匹配案例</button>}
+        <span>{manualReference ? '手动参考' : '案例匹配'} · {person.ageYears}岁{sexLabel(person.sex)}{!person.isSynthetic ? ' · 暂无个人体测' : actualCaseGroup ? ' · 2023标准单项分' : ' · 与参考组不同'}</span>
+        {manualReference && <button type="button" className="body-follow-case" onClick={() => { setManualReference(null); setTip(null); }}>恢复案例匹配</button>}
       </div>
-      <div className="body-comparison-legend" aria-label="体质对照图例"><span><i className="body-marker-before" />2020均值</span><span><i className="body-marker-after" />2025均值</span><span><i className="body-marker-case" />模拟本人</span></div>
+      <div className="body-matrix-finding" aria-live="polite">
+        <strong>{meta.label}</strong>
+        {selectedCell?.difference != null && <> · 两轮变化 {signed(selectedCell.difference)}{differenceUnit(state.bodyMetric)}{selectedCell.relative !== null && `（相对 ${signed(selectedCell.relative)}%）`}</>}
+        {latestMean != null && otherCell?.after != null && <span> · 较2025同龄{sexLabel(otherSex)}均值 {signed(latestMean - otherCell.after)}{differenceUnit(state.bodyMetric)}</span>}
+        {latestMean != null && selectedSample && <span> · 本人较2025同组均值 {signed(selectedSample.value - latestMean)}{differenceUnit(state.bodyMetric)}</span>}
+      </div>
+      <div className="body-comparison-legend" aria-label="体质对照图例"><span><i className="body-marker-before" />2020均值</span><span><i className="body-marker-after" />2025均值</span>{actualCaseGroup && snapshot.some((record) => metricKeys.some((metric) => metric === record.metricId)) && <span><i className="body-marker-case" />模拟本人</span>}</div>
       <div className="body-comparison-rows">
-        {metricKeys.map((metric) => {
-          const cell = cells.find((entry) => entry.metric === metric && entry.age === selectedAge)!;
+        {cells.filter((cell) => cell.age === selectedAge).map((cell) => {
+          const { metric } = cell;
           const sample = actualCaseGroup ? snapshot.find((record) => record.metricId === metric) : undefined;
           return <button type="button" className="body-comparison-row" key={metric} aria-pressed={state.bodyMetric === metric}
             aria-label={`${bodyMetrics[metric].label}，单位${bodyMetrics[metric].unit}，2020均值${cell.before ?? '缺失'}，2025均值${cell.after ?? '缺失'}${sample ? `，模拟本人${sample.value}，2023标准单项${sample.score ?? '暂无'}分` : '，未展示本人值'}，选择此指标`}
-            onClick={() => state.setBodyMetric(metric)}
+            onClick={() => { state.setBodyMetric(metric); setTip(null); }}
             onPointerEnter={(event) => showComparisonTip(cell, event.clientX, event.clientY)}
             onPointerMove={(event) => showComparisonTip(cell, event.clientX, event.clientY)}
             onPointerLeave={() => setTip(null)} onBlur={() => setTip(null)}
@@ -200,15 +213,15 @@ export default function BodyPanel({ data, person }: { data: Data; person: Person
           </button>;
         })}
       </div>
-    </div> : <PersonalComparison data={data} person={person} snapshot={snapshot} onTip={setTip} />}
-    <div className="body-measurement-source">
+    </div> : person.isSynthetic ? <PersonalComparison data={data} person={person} snapshot={snapshot} onTip={setTip} /> : <p className="chart-note">当前 CSV 仅包含活动记录，暂无个人体测数据。</p>}
+    {person.isSynthetic && <div className="body-measurement-source">
       <div className="segmented body-measurement-mode" aria-label="体测日期选择方式">
         <button type="button" aria-pressed={state.measurementMode === 'recent'} onClick={() => state.setMeasurementMode('recent')}>最近体测</button>
         <button type="button" aria-pressed={state.measurementMode === 'within'} onClick={() => state.setMeasurementMode('within')}>区间内</button>
       </div>
       {snapshotDate ? <span>{shortDate(snapshotDate)} 检测{measuredOutsideRange ? ' · 区间外' : ''}</span> : <button type="button" className="body-recover" onClick={() => state.setMeasurementMode('recent')}>恢复最近体测</button>}
-    </div>
-    {!populationView && <div className="body-bottom-note">
+    </div>}
+    {!populationView && person.isSynthetic && <div className="body-bottom-note">
       {bmi ? <span className="physique-bmi">BMI <strong>{number(bmi.value, 2)}</strong><small>单项{bmi.score}分</small></span> : <span className="physique-bmi">BMI 暂无检测</span>}
       <span className="body-score-context">2023单项分 · {person.ageYears}岁{sexLabel(person.sex)}</span>
     </div>}
