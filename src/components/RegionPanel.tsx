@@ -101,6 +101,8 @@ const DIR_UP_COLOR = '#c85a32';
 const DIR_DOWN_COLOR = '#4d738a';
 const MAP_WIDTH = 320;
 const MAP_HEIGHT = 256;
+const SCS_INSET_OFFSET_X = 32;
+const MAP_VIEW_WIDTH = MAP_WIDTH + SCS_INSET_OFFSET_X;
 
 function useContainerSize<T extends HTMLElement>(fallbackWidth = 380, fallbackHeight = 120) {
   const ref = useRef<T>(null);
@@ -696,7 +698,7 @@ export default function RegionPanel({ data }: { data: Data }) {
   }, [geography]);
   const path = useMemo(() => geoPath(projection), [projection]);
 
-  // South China Sea inset projection in bottom-right frame (x: 264..316, y: 184..252)
+  // Inset uses local coordinates; its group shifts right to clear Taiwan.
   const scsPath = useMemo(() => {
     const scsBox: MultiPoint = {
       type: 'MultiPoint',
@@ -1265,7 +1267,7 @@ export default function RegionPanel({ data }: { data: Data }) {
       <div className="region-split-stage" hidden={view !== 'map'}>
         <div className="region-map-space">
           <div className="region-map-wrap">
-            <svg className="region-china-map" viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label="中国Albers等面积投影行政区地图，按大区着色并附南海诸岛小窗">
+            <svg className="region-china-map" viewBox={`0 0 ${MAP_VIEW_WIDTH} ${MAP_HEIGHT}`} role="img" aria-label="中国Albers等面积投影行政区地图，按大区着色并附南海诸岛小窗">
               <defs>
                 <clipPath id={mainClipId}>
                   <rect x="0" y="0" width={MAP_WIDTH} height={MAP_HEIGHT} />
@@ -1337,7 +1339,7 @@ export default function RegionPanel({ data }: { data: Data }) {
               </g>
 
               {/* South China Sea cartographic inset */}
-              <g className="region-scs-inset" pointerEvents="none">
+              <g className="region-scs-inset" transform={`translate(${SCS_INSET_OFFSET_X}, 0)`} pointerEvents="none">
                 <rect x="264" y="184" width="52" height="68" rx="4" fill="#fbf7f0" stroke="#d9cbb9" strokeWidth="0.85" />
                 <g clipPath={`url(#${scsClipId})`}>
                   {geography.features.map((feature, index) => {

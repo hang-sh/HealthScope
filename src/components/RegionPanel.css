@@ -100,7 +100,7 @@
   align-items: stretch;
 }
 .region-map-space { container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; }
-.region-map-wrap { position: relative; width: min(100cqw, calc(100cqh * 320 / 256)); aspect-ratio: 320 / 256; isolation: isolate; }
+.region-map-wrap { position: relative; width: min(100cqw, calc(100cqh * 352 / 256)); aspect-ratio: 352 / 256; isolation: isolate; }
 .region-china-map { display: block; width: 100%; height: 100%; }
 .region-province { cursor: pointer; transition: fill-opacity 150ms ease, stroke 150ms ease, stroke-width 150ms ease; }
 .region-province.is-hovered { paint-order: stroke; }
