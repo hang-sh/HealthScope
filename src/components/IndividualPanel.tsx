@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { interpolateRgb, max, scaleBand, scaleLinear } from 'd3';
+import { BookOpen } from 'lucide-react';
 import { limitRange, monday, addDays, aerobicMinutes, inRange, number, sexLabel, shortDate, weeklyMetrics } from '../metrics';
 import { useAnalysis } from '../store';
 import type { Activity, Coverage, Data, DateRange, Person, WeeklyMetrics } from '../types';
@@ -554,7 +555,7 @@ export default function IndividualPanel({ data, person, onImport }: { data: Data
     <section className="panel individual-panel" id="individuals" aria-labelledby="individual-heading">
       <header className="panel-heading">
         <h2 id="individual-heading">个人活动</h2>
-        <div className="personal-heading-actions"><ActivityImport onImport={onImport} /><button className="source-button" onClick={() => showSources([person.isSynthetic ? data.personal.source.sourceId : person.id, 'guideline_2021', 'activity_2018'])}>来源</button></div>
+        <div className="personal-heading-actions"><ActivityImport onImport={onImport} /><button className="source-button" aria-label="查看个人活动数据与标准来源" onClick={() => showSources([person.isSynthetic ? data.personal.source.sourceId : person.id, 'guideline_2021', 'activity_2018'])}><BookOpen size={14} aria-hidden="true" /><span>来源</span></button></div>
       </header>
       <div className="personal-profile">
         <label className="personal-case-label" htmlFor="personal-case-select">分析对象</label>

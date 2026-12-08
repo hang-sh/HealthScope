@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Upload } from 'lucide-react';
 import { csvExample, parseActivityFile } from '../importActivities';
 import type { ImportedActivities } from '../importActivities';
 
@@ -34,7 +35,7 @@ export default function ActivityImport({ onImport }: { onImport: (data: Imported
     } finally { setBusy(false); }
   }
   return <>
-    <button type="button" className="source-button personal-import-trigger" onClick={() => { setMessage(''); form.current?.reset(); dialog.current?.showModal(); }}>导入 CSV</button>
+    <button type="button" className="personal-import-trigger" aria-haspopup="dialog" onClick={() => { setMessage(''); form.current?.reset(); dialog.current?.showModal(); }}><Upload size={14} aria-hidden="true" /><span>导入 CSV</span></button>
     <dialog className="activity-import" ref={dialog} aria-labelledby="activity-import-title" onCancel={event => { if (busy) event.preventDefault(); }}>
       <form ref={form} onSubmit={submit}>
         <h3 id="activity-import-title">导入个人活动</h3>

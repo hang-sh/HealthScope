@@ -2,14 +2,34 @@
 .personal-profile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 8px; margin: 6px 0 8px; }
 .personal-case-label { color: var(--accent-strong); font-size: 11px; font-weight: 650; }
 .personal-profile select { width: 100%; min-width: 0; height: 31px; border: 1px solid var(--line); border-radius: 7px; background: #fffaf1; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 25px 5px 8px; cursor: pointer; }
-.personal-import-trigger.source-button { color: #ac332a; }
-.personal-import-trigger.source-button:hover { color: #85271f; }
+.personal-import-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid #d9ae90;
+  border-radius: 6px;
+  background: #f9eadd;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.personal-import-trigger:hover { background: #f3ddca; border-color: var(--accent-strong); }
+.personal-import-trigger:active { background: #ecd0b7; }
+.personal-heading-actions { align-items: center; }
+.personal-heading-actions svg { flex-shrink: 0; }
 .personal-scenario { display: none; grid-column: 1 / -1; justify-self: start; margin: 5px 0 0; padding: 2px 7px; border-radius: 4px; background: #f8ead8; color: #65452e; font-size: 12px; line-height: 1.4; }
 .personal-date-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .personal-date-fields label { min-width: 0; }
 .personal-date-fields .field-label { display: block; margin-bottom: 4px; font-size: 11px; line-height: 1.2; }
 .personal-date-fields input { box-sizing: border-box; width: 100%; min-width: 0; height: 30px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--paper); font-family: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }
-.individual-panel > .panel-heading { flex-shrink: 0; }
+.individual-panel > .panel-heading { flex-shrink: 0; align-items: center; gap: 8px; }
 .personal-view-tabs { flex-shrink: 0; display: flex; margin: 9px 0 9px; }
 .personal-view-tabs button { flex: 1; font-size: 12px; }
 .personal-view-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
