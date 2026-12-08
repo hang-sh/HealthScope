@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { extent, scaleLinear } from 'd3';
 import { useAnalysis } from '../store';
-import { addDays, ageBand, bodyMetrics, monday, number, personalRules, sexLabel, shortDate } from '../metrics';
+import { addDays, ageBand, bodyMetrics, monday, number, personalRules, sexLabel, shortDate, limitRange } from '../metrics';
 import type { BodyMetric, Data, Measurement, Person, PopulationRecord, StandardRule } from '../types';
 import type { ChartTip } from './ChartTooltip';
 import './PersonalComparison.css';
@@ -64,7 +64,7 @@ function MeasurementHistory({ data, person, metric, mean, selectedDate, onTip }:
   const position = (record: Measurement) => first === last ? 185 : x(Date.parse(record.date));
   const select = (record: Measurement) => {
     const start = monday(record.date);
-    setRange([start < data.personal.dateRange[0] ? data.personal.dateRange[0] : start, addDays(start, 6) > data.personal.dateRange[1] ? data.personal.dateRange[1] : addDays(start, 6)]);
+    setRange(limitRange([start, addDays(start, 6)], person.dateRange));
   };
   function show(record: Measurement, clientX: number, clientY: number) {
     onTip({ x: clientX, y: clientY, title: `${record.date} · ${meta.label}模拟体测`, rows: [

@@ -2,7 +2,9 @@
 .personal-profile { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 8px; margin: 6px 0 8px; }
 .personal-case-label { color: var(--accent-strong); font-size: 11px; font-weight: 650; }
 .personal-profile select { width: 100%; min-width: 0; height: 31px; border: 1px solid var(--line); border-radius: 7px; background: #fffaf1; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 25px 5px 8px; cursor: pointer; }
-.personal-scenario { display: none; grid-column: 1 / -1; margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.personal-import-trigger.source-button { color: #ac332a; }
+.personal-import-trigger.source-button:hover { color: #85271f; }
+.personal-scenario { display: none; grid-column: 1 / -1; justify-self: start; margin: 5px 0 0; padding: 2px 7px; border-radius: 4px; background: #f8ead8; color: #65452e; font-size: 12px; line-height: 1.4; }
 .personal-date-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .personal-date-fields label { min-width: 0; }
 .personal-date-fields .field-label { display: block; margin-bottom: 4px; font-size: 11px; line-height: 1.2; }
@@ -10,7 +12,10 @@
 .individual-panel > .panel-heading { flex-shrink: 0; }
 .personal-view-tabs { flex-shrink: 0; display: flex; margin: 9px 0 9px; }
 .personal-view-tabs button { flex: 1; font-size: 12px; }
-.personal-view { flex: 1; min-height: 0; }
+.personal-view-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.personal-week-picker { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.personal-week-picker select { width: auto; max-width: 100%; }
+.personal-domain-legend, .personal-summary-caption { flex-wrap: wrap; }
 .personal-stats-view { display: flex; flex-direction: column; }
 .personal-subheading { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 18px; }
 .personal-subheading h3 { margin: 0; color: var(--ink); font-size: 13px; font-weight: 650; }
@@ -22,19 +27,20 @@
 .personal-chart-axis { stroke: var(--line); stroke-width: 1; }
 .personal-chart-caption { font-family: inherit; fill: var(--muted); font-size: 11px; }
 .personal-chart-date { fill: var(--muted); font-size: 11px; font-family: inherit; }
-.personal-week-target { cursor: pointer; outline: none; }
+.personal-week-target { cursor: pointer; }
 .personal-week-hit { fill: transparent; stroke: transparent; }
 .personal-week-bar { fill: #efd5b6; transition: fill 140ms ease-out; }
 .personal-week-target.is-selected .personal-week-bar { fill: var(--accent); }
 .personal-week-target:hover .personal-week-bar { fill: #df9766; }
-.personal-week-target:focus-visible .personal-week-hit { stroke: var(--accent-strong); stroke-width: 1.5px; }
+.personal-week-chart .personal-week-target:focus-visible { outline: none; }
+.personal-week-target:focus-visible .personal-chart-date { fill: var(--accent-strong); text-decoration: underline; }
 .personal-calendar-view { display: flex; flex-direction: column; }
 .personal-calendar-heading { margin: 0 0 5px; }
 .personal-calendar-weekdays, .personal-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .personal-calendar-weekdays { flex-shrink: 0; margin: 0 0 4px; color: var(--muted); text-align: center; font-size: 10px; line-height: 1.2; }
-.personal-calendar { flex: 1; min-height: 133px; grid-template-rows: repeat(8, minmax(0, 1fr)); }
+.personal-calendar { grid-auto-rows: minmax(37px, auto); }
 .personal-calendar-day { min-height: 0; padding: 0; color: #352217; border: 1px solid transparent; border-radius: 3px; cursor: pointer; font-family: inherit; font-size: 10px; font-variant-numeric: tabular-nums; line-height: 1; }
-.personal-calendar-day.is-selected { border-color: var(--accent-strong); color: #352217; box-shadow: inset 0 0 0 0.5px var(--accent-strong); }
+.personal-calendar-day.is-selected { border-color: #ceaa87; color: #352217; }
 .personal-calendar-day:hover { outline: 1.5px solid var(--accent-strong); outline-offset: 1px; }
 .personal-calendar-day.is-unknown { background: #eee8e0; color: var(--muted); }
 .personal-calendar-legend { flex-shrink: 0; display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; color: var(--muted); font-size: 10px; line-height: 1.2; }
@@ -57,11 +63,11 @@
 .personal-events .empty-state { margin: 7px 0 3px; padding: 9px; font-size: 12px; }
 @container personal (min-height: 585px) { .personal-scenario { display: block; } .personal-events li { padding: 8px 0; } }
 @media (prefers-reduced-motion: reduce) { .personal-week-bar { transition: none; } }
-@media (max-width: 700px) { .personal-calendar { min-height: 160px; } }
+
 
 .personal-records-view .personal-events { border-top: 0; margin-top: 0; padding-top: 2px; }
 .personal-records-view .personal-events li { padding: 10px 0; }
-.personal-calendar { max-height: 320px; }
+
 
 .personal-week-chart { touch-action: none; user-select: none; }
 .personal-week-chart.is-brushing { cursor: col-resize; }
@@ -88,15 +94,16 @@
 .personal-guide-fields p > span { color: var(--muted); font-size: 9px; line-height: 1.35; }
 .personal-survey-line { display: flex; justify-content: space-between; gap: 5px; margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .personal-survey-line > span:last-child { white-space: nowrap; }
-.personal-distribution { display: flex; flex: 1 1 140px; flex-direction: column; min-height: 122px; padding-top: 7px; }
+.personal-distribution { display: flex; flex: none; flex-direction: column; padding-top: 7px; }
 .personal-distribution .personal-subheading { flex-shrink: 0; }
+.personal-distribution .personal-subheading h3 { font-size: 12px; font-weight: 500; }
 .personal-distribution .personal-subheading > span { font-size: 10px; }
 .personal-domain-legend { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.2; }
 .personal-domain-legend > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .personal-domain-legend i { width: 7px; height: 7px; border-radius: 1px; }
 .personal-domain-legend > .personal-distribution-basis { margin-left: auto; font-size: 9px; }
-.personal-distribution-chart-wrap { display: flex; flex: 1; min-height: 88px; }
-.personal-distribution-chart { display: block; width: 100%; height: 100%; min-height: 88px; overflow: visible; }
+.personal-distribution-chart-wrap { width: 100%; }
+.personal-distribution-chart { display: block; width: 100%; height: auto; max-height: 155px; }
 .personal-distribution-grid { stroke: var(--line); stroke-width: .7; stroke-dasharray: 2 3; }
 .personal-distribution-tick { font-size: 12px; fill: var(--muted); font-family: inherit; font-variant-numeric: tabular-nums; }
 .personal-distribution-label { font-size: 12px; fill: var(--ink); font-family: inherit; }
@@ -131,3 +138,80 @@
   .personal-domain-legend { gap: 7px; }
   .personal-domain-legend > .personal-distribution-basis { font-size: 8px; }
 }
+
+.personal-filter, .personal-calendar-links { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+.personal-week-picker select, .personal-filter :is(button, select), .personal-calendar-links button, .personal-frequency button { padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+.personal-filter button[aria-pressed=true] { color: var(--accent-strong); border-color: currentColor; }
+.personal-pattern-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 7px; }
+.personal-pattern-pair div { display: grid; gap: 1px; padding: 4px 6px; background: #faf5ed; font-size: 11px; line-height: 1.4; }
+.personal-pattern-pair strong, .personal-pattern-pair small, .personal-frequency { font-size: 11px; }
+.personal-pattern-pair strong { font-weight: 500; }
+.personal-pattern-pair small { font-size: 10px; }
+.personal-pattern-pair strong small { margin-left: 3px; font-weight: 400; }
+.personal-pattern-pair small, .personal-frequency caption { color: var(--muted); }
+.personal-frequency { width: 100%; table-layout: fixed; border-spacing: 1px 3px; }
+.personal-frequency caption { text-align: left; }
+.personal-frequency button { width: 100%; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.personal-frequency button:disabled { opacity: .6; cursor: default; }
+.personal-calendar-day.is-highlighted { outline: 2px solid var(--accent-strong); outline-offset: -2px; font-weight: 750; text-decoration: underline; }
+.personal-calendar-weekdays span:nth-last-child(-n+2) { background: #f4ecdf; }
+
+.personal-compare { margin-top: 7px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.personal-compare p, .personal-compare small { margin: 3px 0; color: var(--muted); font-size: 10px; }
+.personal-compare button:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+.personal-compare-total { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; }
+.personal-compare-total strong { color: var(--accent-strong); }
+.personal-compare-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-top: 5px; }
+.personal-compare-days button { padding: 3px 0; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; font-size: 10px; cursor: pointer; }
+.personal-compare-days strong { display: block; }
+.personal-compare-days button[aria-pressed=true] { border-color: var(--accent-strong); }
+.personal-detail-days { display: flex; gap: 10px; }
+.personal-detail-days > div { flex: 1; min-width: 0; }
+.personal-detail-days > div > strong, .personal-detail-days > div > p { font-size: 11px; }
+
+.personal-stats-view > .personal-filter { margin: 6px 0 2px; }
+.personal-compare-metric { display: flex; gap: 8px; align-items: center; padding: 4px 0; color: var(--muted); font-size: 11px; }
+.personal-compare-metric select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 5px; padding: 3px; }
+.personal-bar-value { fill: var(--ink); font-size: 10px; font-family: inherit; font-weight: 400; font-variant-numeric: tabular-nums; }
+.personal-distribution-label { fill: var(--muted); font-size: 10px; }
+.personal-distribution-tick { font-size: 9px; }
+.personal-month { margin-top: 8px; }
+.personal-month-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.personal-month-heading h4 { margin: 0; color: var(--ink); font-size: 12px; font-weight: 600; }
+.personal-month-heading span { color: var(--muted); font-size: 10px; }
+.personal-calendar-day { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2px; padding: 4px; }
+.personal-calendar-date { font-size: 12px; font-weight: 550; }
+.personal-calendar-day small { align-self: flex-end; color: #695448; font-size: 10px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.personal-calendar-day.is-rest { border-bottom: 2px solid #708471; }
+.personal-calendar-day.is-rest small { color: #445746; }
+.personal-calendar-day.is-peak::after { content: ''; position: absolute; top: 4px; right: 4px; width: 4px; height: 4px; border-radius: 50%; background: #994921; }
+
+.personal-summary-details { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.personal-summary-details summary { width: fit-content; cursor: pointer; color: var(--accent-strong); }
+.personal-summary-details ul { padding-left: 1.3em; margin: 5px 0; }
+.personal-summary-details p { margin: 4px 0; }
+
+.personal-guide-fields small { color: var(--muted); font-size: 10px; }
+
+.personal-stat-list { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 5px 0; }
+.personal-stat-list dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.personal-record-time { flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.personal-events li p b { color: var(--ink); font-size: 12px; font-weight: 550; }
+
+.personal-distribution-day[aria-pressed=true] .personal-distribution-hit { stroke: var(--accent-strong); }
+.personal-calendar-day.is-inspected { outline: 2px solid var(--ink); outline-offset: -2px; }
+.personal-calendar-day.is-unknown { background: repeating-linear-gradient(135deg, #eee8e0 0 3px, #fcf8f1 3px 7px); }
+.personal-compare-days .largest-change { color: var(--accent-strong); border-color: currentColor; font-weight: 650; }
+
+.personal-week-scroll { overflow-x: auto; width: 100%; scrollbar-width: thin; }
+.personal-metric-switch { justify-content: flex-end; }
+
+.personal-heading-actions, .activity-import-actions, .activity-import-person { display: flex; gap: 8px; }
+.activity-import { box-sizing: border-box; width: min(390px, 92vw); padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.activity-import::backdrop { background: #362e2552; }
+.activity-import h3 { margin: 0; }
+.activity-import p, .activity-import label { font-size: 12px; }
+.activity-import label { display: grid; gap: 4px; min-width: 0; margin: 8px 0; }
+.activity-import input, .activity-import select, .activity-import-actions button { box-sizing: border-box; max-width: 100%; padding: 5px 7px; font: inherit; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); }
+.activity-import [role=alert] { color: #9b3726; }
+.activity-import-actions { justify-content: flex-end; }

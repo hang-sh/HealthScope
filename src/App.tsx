@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Database, ExternalLink, RotateCcw, Sun, X } from 'lucide-react';
 import { loadData } from './data';
 import { useAnalysis } from './store';
+import type { ImportedActivities } from './importActivities';
 import type { Data } from './types';
 import RegionPanel, { ContextTrend } from './components/RegionPanel';
 import BodyPanel from './components/BodyPanel';
@@ -34,13 +35,13 @@ function Sources({ data }: { data: Data }) {
       </div>
       {data.sources.filter((source) => ids.includes(source.sourceId)).map((source) => (
         <article className="source-entry" key={source.sourceId}>
-          <span className="source-kind">{source.sourceId.startsWith('synthetic') ? '模拟个人案例' : '公开调查与标准'}</span>
+          <span className="source-kind">{data.personal.individuals.some(person => !person.isSynthetic && person.id === source.sourceId) ? '本地导入' : source.sourceId.startsWith('synthetic') ? '模拟个人案例' : '公开调查与标准'}</span>
           <h3>{source.title}</h3>
           <p>{source.extractionScope ?? source.description}</p>
           {source.url && <a href={source.url} target="_blank" rel="noreferrer">查看原文 <ExternalLink size={14} /></a>}
         </article>
       ))}
-      <p className="chart-note">图表按各来源实际公布的人群和时间范围展示。个人记录均为明确标注的模拟案例。</p>
+      <p className="chart-note">图表按各来源实际公布的人群和时间范围展示。个人活动来源见所选记录。</p>
     </aside>
   );
 }
@@ -57,12 +58,31 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController();
     setError('');
-    loadData(controller.signal).then(setData).catch((reason: unknown) => {
+    loadData(controller.signal).then((loaded) => {
+      if (controller.signal.aborted) return;
+      const first = loaded.personal.individuals[0];
+      if (first) useAnalysis.getState().selectPerson(first);
+      setData(loaded);
+    }).catch((reason: unknown) => {
       if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : '本地数据读取失败');
     });
     return () => controller.abort();
   }, [attempt]);
 
+  function importActivities(incoming: ImportedActivities) {
+    setData(current => {
+      if (!current) return current;
+      const personal = current.personal;
+      return { ...current, personal: {
+        ...personal,
+        individuals: [...personal.individuals, incoming.person],
+        activities: [...personal.activities, ...incoming.activities],
+        dailyCoverage: [...personal.dailyCoverage, ...incoming.dailyCoverage],
+        activityTypes: { ...personal.activityTypes, ...incoming.activityTypes },
+      }, sources: [...current.sources, { sourceId: incoming.person.id, title: incoming.person.label, description: '当前页面从本地 CSV 导入的个人活动记录。' }] };
+    });
+    useAnalysis.getState().selectPerson(incoming.person);
+  }
   const person = data?.personal.individuals.find((candidate) => candidate.id === personId) ?? data?.personal.individuals[0];
   return (
     <div className="app-shell">
@@ -79,7 +99,7 @@ export default function App() {
         <button className="header-source" onClick={() => data && showSources(data.sources.map((source) => source.sourceId))} disabled={!data}>
           <Database size={16} /> 数据来源
         </button>
-            <button className="reset-button" onClick={() => { useAnalysis.setState(useAnalysis.getInitialState()); setActivePanel('regions'); setViewRevision((value) => value + 1); }}><RotateCcw size={15} /> 重置</button>
+            <button className="reset-button" onClick={() => { useAnalysis.setState(useAnalysis.getInitialState()); if (data?.personal.individuals[0]) useAnalysis.getState().selectPerson(data.personal.individuals[0]); setActivePanel('regions'); setViewRevision((value) => value + 1); }}><RotateCcw size={15} /> 重置</button>
           </div>
         </div>
         <nav className="compact-view-nav" aria-label="切换分析视图">
@@ -93,11 +113,11 @@ export default function App() {
           <div className="workspace-grid" key={viewRevision} data-active-panel={activePanel}>
             <RegionPanel data={data} />
             <ContextTrend data={data} />
-            <div id="physique" className="workspace-column physique-column"><BodyPanel data={data} person={person} /></div>
-            <div id="individual" className="workspace-column individual-column"><IndividualPanel data={data} person={person} /></div>
+            <div id="physique" className="workspace-column physique-column">{person.isSynthetic ? <BodyPanel data={data} person={person} /> : <section className="panel"><header className="panel-heading"><h2>体质对照</h2></header><p className="chart-note">当前 CSV 仅包含活动记录，暂无个人体测数据。</p></section>}</div>
+            <div id="individual" className="workspace-column individual-column"><IndividualPanel key={person.id} data={data} person={person} onImport={importActivities} /></div>
           </div>
         )}
-        <footer className="app-footer"><span>群体数据来自公开公报与调查，个人记录为模拟案例</span><span>地区统计、人群参照与个人日期分别保留来源口径</span></footer>
+        <footer className="app-footer"><span>群体数据来自公开公报与调查，个人活动来自模拟案例或本地导入</span><span>地区统计、人群参照与个人日期分别保留来源口径</span></footer>
       </main>
       {data && <Sources data={data} />}
     </div>
