@@ -15,25 +15,24 @@
 .region-map-panel .panel-heading h2 { display: flex; align-items: center; gap: 5px; font-size: 15px; white-space: nowrap; }
 .region-map-panel .panel-heading h2 svg { color: var(--r-solid, var(--accent-strong)); }
 .region-header-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.region-display-tabs { padding: 2px; }
-.region-display-tabs button { font-size: 11px; line-height: 1.15; padding: 3.5px 7px; }
-.region-display-tabs button[aria-pressed="true"] {
-  background: var(--r-solid, var(--accent-strong));
-  color: #fff;
-}
-
-/* 2-row compact editorial navigation bar */
-.region-nav-bar {
-  display: flex;
-  flex-wrap: wrap;
+/* Read in order: topic, metric, then chart presentation. */
+.region-nav-bar, .region-filter-row, .region-view-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 4px 8px;
+  column-gap: 6px;
+  flex-shrink: 0;
+}
+.region-control-label { color: var(--muted); font-size: 11px; line-height: 1.4; white-space: nowrap; }
+.region-nav-bar {
   border-bottom: 1px solid var(--line);
   padding-bottom: 4px;
   margin-bottom: 4px;
 }
-.region-topic-strip { display: inline-flex; align-items: center; gap: 2px; }
+.region-filter-row { margin-bottom: 5px; }
+.region-view-row { margin-bottom: 6px; }
+.region-view-map-compact { display: none; }
+.region-topic-strip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 .region-topic-strip button {
   position: relative;
   border: 0;
@@ -46,11 +45,11 @@
   white-space: nowrap;
 }
 .region-topic-strip button:hover { color: var(--ink); background: var(--subtle); }
-.region-topic-strip button[aria-selected="true"] {
-  color: var(--r-emphasis, var(--accent-strong));
+.region-topic-strip button:is([aria-selected="true"], [aria-pressed="true"]) {
+  color: var(--control-emphasis, var(--accent-strong));
   font-weight: 650;
 }
-.region-topic-strip button[aria-selected="true"]::after {
+.region-topic-strip button:is([aria-selected="true"], [aria-pressed="true"])::after {
   content: '';
   position: absolute;
   left: 6px;
@@ -58,32 +57,35 @@
   bottom: -5px;
   height: 2px;
   border-radius: 2px;
-  background: var(--r-solid, var(--accent-strong));
+  background: var(--control-color, var(--accent-strong));
 }
 
 .region-nav-right { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
-.region-inline-pills { display: inline-flex; flex-wrap: wrap; gap: 2px; }
-.region-inline-pills button {
+.region-option-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+}
+.region-option-group button {
+  box-sizing: border-box;
+  min-height: 24px;
+  padding: 3px 7px;
   border: 1px solid transparent;
+  border-radius: 5px;
   background: transparent;
   color: var(--muted);
-  border-radius: 6px;
-  padding: 2px 6px;
   font-size: 11px;
-  line-height: 1.3;
+  font-weight: 500;
+  line-height: 1.35;
   white-space: nowrap;
 }
-.region-inline-pills button:hover { background: var(--subtle); color: var(--ink); }
-.region-map-panel .region-inline-pills button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--r-solid, var(--accent-strong)) 13%, #fffdf9);
-  border-color: color-mix(in srgb, var(--r-solid, var(--accent-strong)) 42%, #fffdf9);
-  color: var(--r-emphasis, var(--accent-strong));
-  font-weight: 600;
-}
-.region-trend-panel .region-inline-pills button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--t-solid, var(--accent-strong)) 13%, #fffdf9);
-  border-color: color-mix(in srgb, var(--t-solid, var(--accent-strong)) 42%, #fffdf9);
-  color: var(--t-solid, var(--accent-strong));
+.region-option-group button:hover { background: var(--subtle); color: var(--ink); }
+.region-option-group button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--control-color, var(--accent-strong)) 10%, var(--paper));
+  border-color: color-mix(in srgb, var(--control-color, var(--accent-strong)) 45%, var(--paper));
+  color: var(--control-emphasis, var(--accent-strong));
   font-weight: 600;
 }
 .region-context-badge { color: var(--muted); font-size: 10px; line-height: 1.4; white-space: nowrap; }
@@ -296,15 +298,7 @@
 .region-trend-panel .panel-heading { align-items: center; gap: 6px; padding-bottom: 5px; }
 .region-trend-panel .panel-heading h2 { font-size: 15px; white-space: nowrap; }
 .region-trend-heading-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.region-trend-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: 4px; }
-.region-trend-controls .segmented { padding: 2px; }
-.region-trend-controls .segmented button { font-size: 11px; line-height: 1.2; padding: 3px 7px; }
-.region-trend-controls .segmented button[aria-pressed="true"] {
-  background: var(--t-solid, var(--accent-strong));
-  color: #fff;
-}
-
-.region-trend-legend { display: flex; align-items: center; font-size: 10px; color: var(--muted); line-height: 14px; }
+.region-trend-legend { display: flex; align-items: center; justify-content: flex-end; margin: 0 0 2px; font-size: 10px; color: var(--muted); line-height: 14px; }
 .region-trend-legend > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .region-trend-legend > div span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .region-trend-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
@@ -361,14 +355,15 @@
 @container (max-width: 380px) {
   .region-split-stage { grid-template-columns: 1fr; }
   .region-side-rail { display: none; }
-  .region-context-badge { display: none; }
+  .region-view-map-wide { display: none; }
+  .region-view-map-compact { display: inline; }
 }
 
 @container (max-width: 340px) {
   .source-button { font-size: 0; gap: 0; padding-inline: 5px; }
-  .region-inline-pills button { padding: 2px 5px; font-size: 10px; }
-  .region-display-tabs button { padding: 3px 5px; }
-  .region-trend-controls .segmented button { padding: 3px 5px; font-size: 10px; }
+  .region-option-group button { padding-inline: 5px; }
+  .region-nav-bar, .region-filter-row, .region-view-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: 4px; }
+  .region-topic-strip button { padding-inline: 5px; }
 }
 
 /* Short laptop viewports (<=760px height) */

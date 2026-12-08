@@ -342,7 +342,7 @@ export function ContextTrend({ data }: { data: Data }) {
     showTimeTip(event.target, rect.left, rect.bottom);
   };
 
-  const trendThemeStyle = { '--t-solid': trendColor } as CSSProperties;
+  const trendThemeStyle = { '--t-solid': trendColor, '--control-color': trendColor, '--control-emphasis': mode === 'physique' ? '#1c4232' : 'var(--accent-strong)' } as CSSProperties;
   const hasTruncatedAxis = mode === 'residence' ? dumbbellLo > 0 : histLo > 0;
   const axisSuffix = hasTruncatedAxis ? (mode === 'residence' ? ' · 横轴未从0起' : ' · 纵轴未从0起') : '';
   const trendNote = mode === 'physique'
@@ -362,18 +362,6 @@ export function ContextTrend({ data }: { data: Data }) {
       <div className="panel-heading">
         <h2 id="region-trend-title">时间比较</h2>
         <div className="region-trend-heading-right">
-          <div className="region-inline-pills" role="group" aria-label="时间比较指标">
-            {options.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={metric === option.id}
-                onClick={() => (mode === 'physique' ? setPhysiqueMetric(option.id) : setFitnessMetric(option.id))}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
           <button
             className="source-button"
             aria-label="查看时间比较数据来源"
@@ -384,30 +372,48 @@ export function ContextTrend({ data }: { data: Data }) {
         </div>
       </div>
 
-      <div className="region-trend-controls">
-        <div className="segmented" aria-label="时间分析主题">
+      <div className="region-nav-bar">
+        <span className="region-control-label" id="trend-topic-label">分析主题</span>
+        <div className="region-topic-strip" role="group" aria-labelledby="trend-topic-label">
           {([['residence', '城乡两期'], ['fitness', '运动参与'], ['physique', '体质历轮']] as const).map(([key, label]) => (
-            <button key={key} aria-pressed={mode === key} onClick={() => { clearTimeHover(); setMode(key); }}>{label}</button>
+            <button key={key} type="button" aria-pressed={mode === key} onClick={() => { clearTimeHover(); setMode(key); }}>{label}</button>
           ))}
         </div>
-        <div className="region-trend-legend">
-          {mode === 'residence' ? (
-            <div>
-              <span><i className="old-point" />2020</span>
-              <span><i className="new-point is-up" />2025上升</span>
-              <span><i className="new-point is-down" />2025下降</span>
-            </div>
-          ) : (
-            <span className="region-trend-scope">
-              {mode === 'physique' ? '全国监测总体 · %' : '7岁及以上 · %'}
-              {histDelta && (
-                <span className={`region-delta-text ${histDelta.diff >= 0 ? 'is-up' : 'is-down'}`}>
-                  {histDelta.label} {formatSignedPp(histDelta.diff)}
-                </span>
-              )}
-            </span>
-          )}
+      </div>
+
+      <div className="region-filter-row">
+        <span className="region-control-label" id="trend-filter-label">指标</span>
+        <div className="region-option-group" role="group" aria-labelledby="trend-filter-label">
+          {options.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={metric === option.id}
+              onClick={() => (mode === 'physique' ? setPhysiqueMetric(option.id) : setFitnessMetric(option.id))}
+            >
+              {option.label}
+            </button>
+          ))}
         </div>
+      </div>
+
+      <div className="region-trend-legend">
+        {mode === 'residence' ? (
+          <div>
+            <span><i className="old-point" />2020</span>
+            <span><i className="new-point is-up" />2025上升</span>
+            <span><i className="new-point is-down" />2025下降</span>
+          </div>
+        ) : (
+          <span className="region-trend-scope">
+            {mode === 'physique' ? '全国监测总体 · %' : '7岁及以上 · %'}
+            {histDelta && (
+              <span className={`region-delta-text ${histDelta.diff >= 0 ? 'is-up' : 'is-down'}`}>
+                {histDelta.label} {formatSignedPp(histDelta.diff)}
+              </span>
+            )}
+          </span>
+        )}
       </div>
 
       <div ref={trendWrapRef} className="region-trend-chart-wrap">
@@ -973,7 +979,7 @@ export default function RegionPanel({ data }: { data: Data }) {
 
   const hasSelection = state.regionIds.length > 0;
   const legendGradient = `linear-gradient(90deg, ${theme.stops[0]}, ${theme.stops[1]}, ${theme.stops[2]})`;
-  const panelStyle = { '--r-solid': theme.solid, '--r-emphasis': theme.emphasis } as CSSProperties;
+  const panelStyle = { '--r-solid': theme.solid, '--r-emphasis': theme.emphasis, '--control-color': theme.solid, '--control-emphasis': theme.emphasis } as CSSProperties;
 
   const insightTop = sorted[0];
   const insightBottom = sorted[sorted.length - 1];
@@ -1003,11 +1009,7 @@ export default function RegionPanel({ data }: { data: Data }) {
       <div className="panel-heading">
         <h2 id="region-map-title"><MapPin size={16} />地区观察</h2>
         <div className="region-header-actions">
-          <div className="segmented region-display-tabs" aria-label="地区呈现方式">
-            <button aria-pressed={view === 'map'} onClick={() => { clearHover(); setView('map'); }}>联览</button>
-            <button aria-pressed={view === 'ranking'} onClick={() => { clearHover(); setView('ranking'); }}>排行</button>
-            {state.topic === 'fitness' && <button aria-pressed={view === 'gap'} onClick={() => { clearHover(); setView('gap'); }}>结构</button>}
-          </div>
+          <span className="region-context-badge">{context.shortMeta}</span>
           <button className="source-button" aria-label="查看地区观察数据来源" onClick={() => state.showSources([context.source])}>
             <BookOpen size={14} /><span>来源</span>
           </button>
@@ -1015,7 +1017,8 @@ export default function RegionPanel({ data }: { data: Data }) {
       </div>
 
       <div className="region-nav-bar">
-        <div className="region-topic-strip" role="tablist" aria-label="地区数据主题">
+        <span className="region-control-label" id="region-topic-label">分析主题</span>
+        <div className="region-topic-strip" role="tablist" aria-labelledby="region-topic-label">
           {TOPICS.map((topic) => (
             <button
               key={topic.id}
@@ -1032,9 +1035,12 @@ export default function RegionPanel({ data }: { data: Data }) {
             </button>
           ))}
         </div>
+      </div>
 
+      <div className="region-filter-row">
+        <span className="region-control-label" id="region-filter-label">{state.topic === 'activity' ? '统计性别' : '指标'}</span>
         <div className="region-nav-right">
-          <div className="region-inline-pills" role="group" aria-label={state.topic === 'activity' ? '地区统计性别' : '地区指标'}>
+          <div className="region-option-group" role="group" aria-labelledby="region-filter-label">
             {state.topic === 'activity'
               ? (['all', 'female', 'male'] as const).map((sex) => (
                 <button key={sex} type="button" aria-pressed={state.regionSex === sex} onClick={() => state.setRegionSex(sex)}>
@@ -1047,7 +1053,15 @@ export default function RegionPanel({ data }: { data: Data }) {
                 </button>
               ))}
           </div>
-          <span className="region-context-badge">{context.shortMeta}</span>
+        </div>
+      </div>
+
+      <div className="region-view-row">
+        <span className="region-control-label" id="region-view-label">呈现方式</span>
+        <div className="region-option-group" role="group" aria-labelledby="region-view-label">
+          <button aria-pressed={view === 'map'} onClick={() => { clearHover(); setView('map'); }}><span className="region-view-map-wide">地图与排名</span><span className="region-view-map-compact">地区地图</span></button>
+          <button aria-pressed={view === 'ranking'} onClick={() => { clearHover(); setView('ranking'); }}>排名对比</button>
+          {state.topic === 'fitness' && <button aria-pressed={view === 'gap'} onClick={() => { clearHover(); setView('gap'); }}>参与结构</button>}
         </div>
       </div>
 
